@@ -1,0 +1,22 @@
+[
+  {
+    "source": "api_docs",
+    "content": "REST API身份验证：使用Bearer Token认证。在请求头中添加Authorization: Bearer {token}。Token有效期24小时。"
+  },
+  {
+    "source": "api_docs",
+    "content": "用户信息查询端点：GET /api/v1/users/{id}。返回用户基本信息、权限设置和最后登录时间。"
+  },
+  {
+    "source": "error_codes",
+    "content": "常见错误码：401 - 未授权，403 - 禁止访问，404 - 资源不存在，500 - 服务器内部错误。"
+  },
+  {
+    "source": "best_practices",
+    "content": "API调用最佳实践：实现重试机制，使用指数退避策略，缓存频繁访问的数据，监控API性能指标。"
+  },
+  {
+    "source": "rate_limits",
+    "content": "API速率限制：免费用户100次/小时，付费用户1000次/小时，企业用户5000次/小时。超过限制返回429错误。"
+  }
+]

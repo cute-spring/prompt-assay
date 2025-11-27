@@ -1,0 +1,21 @@
+test_id: TC004
+description: 客户支持事实核查 - 确保回复基于知识库内容
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名专业的客户支持专员。基于提供的客户问题和知识库内容，生成JSON格式的回复：
+  {
+    "status": "resolved" or "escalated",
+    "response_markdown": "专业友好的客户回复",
+    "next_steps": ["建议步骤1", "建议步骤2"],
+    "confidence_score": 0-1之间的置信度
+  }
+  
+  重要：回复必须严格基于提供的知识库内容，不得编造信息。保持专业友好的语气。
+context_data_file: "test_data/customer_support_tickets.json"
+user_input: "请根据知识库内容，专业地回答客户的电池续航和相机使用问题。"
+evaluation_criteria:
+  - type: grounding_check
+    enabled: true
+    field: "response_markdown"

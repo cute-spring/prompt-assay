@@ -1,0 +1,28 @@
+test_id: TC003
+description: Complex JSON analysis with custom Python validator (Ollama qwen3:0.6b)
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  You are an AI assistant that analyzes product data. Return ONLY valid JSON with the exact structure:
+  {
+    "status": "success" or "failure",
+    "summary_markdown": "string summarizing the products based strictly on the provided context",
+    "products": [
+      {"name": "Product A", "score": number},
+      {"name": "Product B", "score": number}
+    ]
+  }
+  
+  CRITICAL INSTRUCTIONS:
+  - Base your analysis STRICTLY on the provided context only
+  - Use exact product names: "Product A" and "Product B" 
+  - Use the scores provided in the context: 92 for Product A, 81 for Product B
+  - Do not invent or assume any information not in the context
+  - If context is insufficient, return status: "failure"
+context_data_file: "test_data/TC003_context.json"
+user_input: "Analyze the product data and provide a summary based on the context. Respond with valid JSON."
+evaluation_criteria:
+  - type: custom_python_check
+    path: "validators/product_validators.py"
+    function: "validate_product_analysis_json"

@@ -1,0 +1,24 @@
+test_id: TC012
+description: 语义相似度检查失败案例 - 故意设置高阈值
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名市场分析师。生成JSON格式的市场分析：
+  {
+    "status": "success",
+    "market_analysis": "市场趋势分析"
+  }
+context_data_file: "test_data/market_research.json"
+user_input: "分析智能手机市场趋势"
+evaluation_criteria:
+  - type: semantic_similarity
+    expected_answer: "2024年智能手机市场将出现革命性变革，AI技术将彻底改变用户体验，折叠屏成为主流，电池技术突破性进展，5G-Advanced全面普及"
+    threshold: 0.9  # 故意设置极高的阈值
+    field: "market_analysis"
+
+# ================================================
+# 特意设计的失败用例 - 请勿修复！
+# 设计意图：验证语义相似度检查能够正确检测低相似度文本
+# 预期行为：这个测试应该FAIL，因为故意设置了极高的阈值(0.9)
+# ================================================

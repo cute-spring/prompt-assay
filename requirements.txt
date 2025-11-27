@@ -1,0 +1,5 @@
+pytest
+pyyaml
+requests
+google-generativeai
+openai

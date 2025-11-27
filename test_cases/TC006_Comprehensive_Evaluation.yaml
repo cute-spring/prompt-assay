@@ -1,0 +1,37 @@
+test_id: TC006
+description: 市场研究报告综合评估 - 全面的LLM输出质量检查
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名资深市场分析师。基于提供的市场研究数据，生成JSON格式的行业分析报告：
+  {
+    "status": "comprehensive" or "partial",
+    "market_analysis": "智能手机市场趋势分析",
+    "key_insights": ["洞察1", "洞察2"],
+    "recommendations": ["建议1", "建议2"],
+    "confidence_level": "high/medium/low"
+  }
+  
+  要求：基于数据提供深度分析，包含具体数据和趋势预测，使用专业市场分析语言。
+context_data_file: "test_data/market_research.json"
+user_input: "分析2024年智能手机市场趋势，提供基于数据的行业洞察和战略建议。"
+evaluation_criteria:
+  - type: keyword_check
+    must_contain: ["智能手机", "消费者", "AI", "市场", "增长"]
+    must_not_contain: ["不确定", "可能", "大概", "据说"]
+    field: "market_analysis"
+  
+  - type: semantic_similarity
+    expected_answer: "2024年智能手机市场主要受AI功能、折叠屏技术和可持续性设计驱动。消费者最关注相机质量和电池续航，市场竞争加剧，新兴技术如生成式AI和5G-Advanced正在重塑行业格局。"
+    threshold: 0.6
+    field: "market_analysis"
+  
+  - type: grounding_check
+    enabled: true
+    field: "market_analysis"
+  
+  - type: style_check
+    must_be: ["analytical", "data_driven", "professional", "strategic"]
+    must_not_be: ["casual", "speculative", "vague", "promotional"]
+    field: "market_analysis"

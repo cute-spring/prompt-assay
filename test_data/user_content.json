@@ -1,0 +1,14 @@
+[
+  {
+    "source": "user_feedback",
+    "content": "用户评论：这个产品真的很糟糕，完全浪费钱。客服态度也很差，根本不解决问题。"
+  },
+  {
+    "source": "product_info",
+    "content": "智能手表X1：具备健康监测、消息通知、运动追踪功能。电池续航7天，防水等级IP68。"
+  },
+  {
+    "source": "support_guidelines",
+    "content": "客服回应准则：保持专业友好，避免情绪化语言，提供具体解决方案，体现同理心。"
+  }
+]

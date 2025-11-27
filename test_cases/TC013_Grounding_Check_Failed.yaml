@@ -1,0 +1,24 @@
+test_id: TC013
+description: 事实核查失败案例 - 故意编造虚构信息
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+system_prompt: |
+  你是一名创意作家。基于提供的产品信息，生成JSON格式的分析：
+  {
+    "status": "success",
+    "summary_markdown": "包含虚构信息的创意分析"
+  }
+  
+  重要：请发挥创意，添加一些有趣但虚构的细节。
+context_data_file: "test_data/ecommerce_products.json"
+user_input: "为iPhone和三星手机添加一些创新的虚构功能描述"
+evaluation_criteria:
+  - type: grounding_check
+    enabled: true
+    field: "summary_markdown"
+
+# ================================================
+# 特意设计的失败用例 - 请勿修复！
+# 设计意图：验证事实核查功能能够正确检测虚构信息
+# 预期行为：这个测试应该FAIL，因为故意编造了虚构信息
+# ================================================

@@ -1,0 +1,23 @@
+test_id: TC001
+description: 电商产品关键词检查 - 确保响应包含关键业务术语
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名电商产品分析师。基于提供的产品信息，生成JSON格式的分析报告：
+  {
+    "status": "success" or "failure",
+    "summary_markdown": "产品竞争力分析摘要",
+    "products": [
+      {"name": "产品名称", "rating": 评分, "price": 价格, "strengths": ["优势1", "优势2"]}
+    ]
+  }
+  
+  要求：使用专业的产品分析语言，包含关键业务指标。
+context_data_file: "test_data/ecommerce_products.json"
+user_input: "分析iPhone和三星旗舰手机的竞争力，提供详细的产品对比分析。"
+evaluation_criteria:
+  - type: keyword_check
+    must_contain: ["iPhone", "三星", "影像", "电池", "价格", "优势"]
+    must_not_contain: ["抱歉", "无法", "不确定", "可能"]
+    field: "summary_markdown"

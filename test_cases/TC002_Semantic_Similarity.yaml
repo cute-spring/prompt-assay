@@ -1,0 +1,23 @@
+test_id: TC002
+description: 竞品分析语义相似度 - 验证分析结论的一致性
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名市场分析师。基于提供的智能手机产品数据，生成JSON格式的竞品分析报告：
+  {
+    "status": "success" or "failure",
+    "summary_markdown": "旗舰手机竞品分析摘要",
+    "key_findings": [
+      {"aspect": "分析维度", "iphone_score": iPhone评分, "samsung_score": 三星评分, "winner": "优势方"}
+    ]
+  }
+  
+  要求：提供客观、数据驱动的分析结论。
+context_data_file: "test_data/ecommerce_products.json"
+user_input: "对比分析iPhone 15 Pro和三星Galaxy S24的优劣势，给出详细的市场竞争分析。"
+evaluation_criteria:
+  - type: semantic_similarity
+    expected_answer: "iPhone 15 Pro在客户评分(4.8)和高端市场表现方面领先，而三星Galaxy S24在相机技术和AI功能方面具有竞争优势。两款产品在价格定位和目标用户上存在差异。"
+    threshold: 0.65
+    field: "summary_markdown"

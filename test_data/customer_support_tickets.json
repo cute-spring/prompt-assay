@@ -1,0 +1,22 @@
+[
+  {
+    "source": "ticket_001",
+    "content": "客户张先生反馈：iPhone 15 Pro电池续航不如预期，使用8小时后需要充电。希望了解是否正常或存在质量问题。"
+  },
+  {
+    "source": "ticket_002",
+    "content": "客户李女士咨询：三星Galaxy S24的200MP相机如何使用专业模式？需要详细的操作指南。"
+  },
+  {
+    "source": "knowledge_base",
+    "content": "iPhone电池续航标准：正常使用情况下，iPhone 15 Pro应能维持10-12小时。如果低于8小时，建议检查后台应用和电池健康度。"
+  },
+  {
+    "source": "knowledge_base",
+    "content": "三星相机专业模式：打开相机应用 -> 选择更多 -> 专业模式，可以手动调整ISO、快门速度、白平衡等参数。"
+  },
+  {
+    "source": "support_guidelines", 
+    "content": "客服回应要求：保持专业友好，提供准确信息，避免技术术语，使用中文回复，体现 empathy。"
+  }
+]

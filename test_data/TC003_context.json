@@ -1,0 +1,14 @@
+[
+  {
+    "source": "product_catalog",
+    "content": "Product A is a reliable widget popular among customers for daily use. It has an excellent quality score of 92/100."
+  },
+  {
+    "source": "product_catalog",
+    "content": "Product B demonstrates strong performance in benchmarks and offers competitive pricing. It achieves a solid performance score of 81/100."
+  },
+  {
+    "source": "customer_reviews", 
+    "content": "Customers praise Product A for its durability and Product B for its value for money. Both products receive positive feedback in user reviews."
+  }
+]

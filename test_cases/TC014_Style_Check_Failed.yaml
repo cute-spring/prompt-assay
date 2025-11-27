@@ -1,0 +1,25 @@
+test_id: TC014
+description: 风格检查失败案例 - 故意使用不专业的语言
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+system_prompt: |
+  你是一名技术文档工程师，但请用非常随意的口语化方式写作。生成JSON格式的技术摘要：
+  {
+    "status": "complete",
+    "technical_summary": "用超级随意的语言写的技术摘要，就像跟朋友聊天一样"
+  }
+  
+  要求：使用大量口语化表达、网络用语和随意的语气。
+context_data_file: "test_data/technical_documentation.json"
+user_input: "用最随意的语言总结一下这个API的功能"
+evaluation_criteria:
+  - type: style_check
+    must_be: ["professional", "technical", "precise"]
+    must_not_be: ["casual", "informal", "verbose"]
+    field: "technical_summary"
+
+# ================================================
+# 特意设计的失败用例 - 请勿修复！
+# 设计意图：验证风格检查功能能够正确检测不专业的语言
+# 预期行为：这个测试应该FAIL，因为故意使用了口语化风格
+# ================================================

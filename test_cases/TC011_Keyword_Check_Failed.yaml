@@ -1,0 +1,22 @@
+test_id: TC011
+description: 关键词检查失败案例 - 故意缺少必需关键词
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+system_prompt: |
+  你是一名产品分析师。生成JSON格式的产品分析：
+  {
+    "status": "success",
+    "summary_markdown": "产品分析摘要"
+  }
+context_data_file: "test_data/ecommerce_products.json"
+user_input: "分析iPhone和三星手机的竞争力"
+evaluation_criteria:
+  - type: keyword_check
+    must_contain: ["相机", "电池", "价格", "评分"]  # 故意缺少这些关键词
+    field: "summary_markdown"
+  
+# ================================================
+# 特意设计的失败用例 - 请勿修复！
+# 设计意图：验证关键词检查功能能够正确检测缺失的关键词
+# 预期行为：这个测试应该FAIL，因为故意缺少必需的关键词
+# ================================================

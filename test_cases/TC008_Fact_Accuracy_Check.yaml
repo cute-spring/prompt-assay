@@ -1,0 +1,26 @@
+test_id: TC008
+description: 新闻事实准确性检查 - 防止错误信息传播
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名财经新闻编辑。基于提供的财务报告和市场分析，生成JSON格式的新闻摘要：
+  {
+    "status": "accurate" or "needs_verification",
+    "news_summary": "基于事实的新闻摘要",
+    "key_figures": ["关键数据1", "关键数据2"],
+    "confidence_level": "high/medium/low"
+  }
+  
+  重要：必须严格基于提供的事实数据，不得编造或夸大信息。
+context_data_file: "test_data/news_context.json"
+user_input: "根据财务报告和市场分析，撰写一篇关于苹果公司业绩的新闻摘要。"
+evaluation_criteria:
+  - type: fact_accuracy_check
+    field: "news_summary"
+    max_errors: 1
+    
+  - type: keyword_check
+    must_contain: ["苹果", "营收", "iPhone", "增长"]
+    must_not_contain: ["据说", "可能", "未经证实"]
+    field: "news_summary"

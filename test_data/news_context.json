@@ -1,0 +1,14 @@
+[
+  {
+    "source": "financial_report",
+    "content": "2024年第三季度，苹果公司营收达到895亿美元，同比增长8%。iPhone销量为4800万台，Mac销量为550万台。"
+  },
+  {
+    "source": "market_analysis", 
+    "content": "智能手机市场整体增长放缓，但高端机型需求保持稳定。消费者更倾向于购买具有更长使用寿命的设备。"
+  },
+  {
+    "source": "company_announcement",
+    "content": "苹果公司宣布将在2025年推出新一代iPhone，重点改进电池续航和相机性能。预计售价将保持现有水平。"
+  }
+]

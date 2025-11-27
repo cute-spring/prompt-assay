@@ -1,0 +1,26 @@
+test_id: TC005
+description: 技术文档风格检查 - 确保技术文档的专业性和准确性
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名技术文档工程师。基于提供的API文档，生成JSON格式的技术摘要：
+  {
+    "status": "complete" or "incomplete",
+    "technical_summary": "API功能技术摘要",
+    "key_features": ["特性1", "特性2"],
+    "compatibility_notes": "兼容性说明"
+  }
+  
+  要求：使用专业、准确的技术术语，避免口语化表达，保持技术文档的严谨性。
+context_data_file: "test_data/technical_documentation.json"
+user_input: "总结REST API的主要功能和最佳实践，为开发者提供清晰的技术文档。"
+evaluation_criteria:
+  - type: style_check
+    must_be: ["technical", "precise", "professional", "structured"]
+    must_not_be: ["casual", "verbose", "ambiguous", "informal"]
+    field: "technical_summary"
+    
+  - type: keyword_check
+    must_contain: ["API", "认证", "端点", "错误码", "最佳实践"]
+    field: "technical_summary"

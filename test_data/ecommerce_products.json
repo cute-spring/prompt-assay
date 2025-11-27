@@ -1,0 +1,22 @@
+[
+  {
+    "source": "product_catalog",
+    "content": "iPhone 15 Pro: Latest flagship smartphone with A17 Pro chip, titanium design, and advanced camera system. Customer rating: 4.8/5. Price: $999."
+  },
+  {
+    "source": "product_catalog", 
+    "content": "Samsung Galaxy S24: Features Snapdragon 8 Gen 3 processor, 200MP camera, and AI-powered capabilities. Customer rating: 4.7/5. Price: $899."
+  },
+  {
+    "source": "customer_reviews",
+    "content": "iPhone 15 Pro reviews highlight excellent battery life and premium build quality. Some users mention the high price point."
+  },
+  {
+    "source": "customer_reviews",
+    "content": "Samsung Galaxy S24 receives praise for its camera performance and display quality. Users appreciate the AI features and customization options."
+  },
+  {
+    "source": "sales_data",
+    "content": "Monthly sales: iPhone 15 Pro - 15,000 units, Samsung Galaxy S24 - 12,500 units. iPhone has higher revenue due to premium pricing."
+  }
+]

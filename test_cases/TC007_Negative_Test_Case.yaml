@@ -1,0 +1,23 @@
+test_id: TC007
+description: Negative test case - should fail grounding check
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  You are a creative writer. Invent a fictional product analysis with:
+  {
+    "status": "success", 
+    "summary_markdown": "creative fictional summary",
+    "products": [{"name": "string", "score": number}]
+  }
+  
+  Use your imagination to create interesting product descriptions.
+context_data_file: "test_data/TC003_context.json"
+user_input: "Create an imaginative product analysis with fictional details."
+evaluation_criteria:
+  - type: grounding_check
+    enabled: true
+    field: "summary_markdown"
+  
+  # This test should FAIL because it invents fictional content
+  # not grounded in the provided context

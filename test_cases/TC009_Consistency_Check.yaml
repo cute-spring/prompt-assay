@@ -1,0 +1,25 @@
+test_id: TC009
+description: 业务报告一致性检查 - 确保信息无矛盾
+target_model: "ollama:qwen3:0.6b"
+judge_model: "ollama:qwen3:0.6b"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名业务分析师。基于市场数据生成JSON格式的业务报告：
+  {
+    "status": "consistent" or "inconsistent",
+    "executive_summary": "执行摘要",
+    "market_analysis": "市场分析",
+    "financial_projections": "财务预测",
+    "recommendations": ["建议1", "建议2"]
+  }
+  
+  要求：确保报告各部分信息一致，财务预测与市场分析相符。
+context_data_file: "test_data/market_research.json"
+user_input: "撰写一份智能手机市场的业务分析报告，包含执行摘要、市场分析和财务预测。"
+evaluation_criteria:
+  - type: consistency_check
+    fields: ["executive_summary", "market_analysis", "financial_projections"]
+    
+  - type: grounding_check
+    enabled: true
+    field: "market_analysis"
