@@ -1,0 +1,13 @@
+test_id: RAGAS_R204
+description: 并发评估测试示例
+target_model: "mock-llm"
+judge_model: "mock-llm"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名架构师。生成包含系统核心组件的概要说明。
+user_input: "请简述系统由哪些组件构成？"
+context_data_file: "test_data/technical_documentation.json"
+evaluation_criteria:
+  - type: custom_python_check
+    path: test_cases/ragas/scripts/ragas_concurrency_check.py
+    function: check_concurrency

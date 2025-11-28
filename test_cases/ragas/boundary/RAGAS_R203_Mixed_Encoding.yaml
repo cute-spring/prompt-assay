@@ -1,0 +1,19 @@
+test_id: RAGAS_R203
+description: 混合编码内容处理示例
+target_model: "mock-llm"
+judge_model: "mock-llm"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名国际化产品专家。回答多语言混合问题。
+user_input: "请描述系统的i18n能力？How does i18n work?"
+context_data_file: "test_data/technical_documentation.json"
+evaluation_criteria:
+  - type: ragas_metric
+    metric: answer_relevance
+    threshold: 0.7
+    should_pass: true
+    question: "请描述系统的i18n能力？How does i18n work?"
+    context: |
+      系统支持多语言界面与内容，本地化资源使用JSON/PO文件维护，支持RTL布局与动态语言切换。
+    answer: |
+      系统提供完整的国际化支持，界面文本通过本地化资源文件维护，支持多语言切换与右到左布局。i18n中间层负责按当前语言加载资源并处理日期、货币与数字格式，同时在服务端与客户端协同完成多区域适配。

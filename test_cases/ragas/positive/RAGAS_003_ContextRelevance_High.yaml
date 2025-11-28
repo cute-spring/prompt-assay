@@ -1,0 +1,30 @@
+test_id: RAGAS_003
+description: 高上下文相关性测试 - 展示context_relevance指标的高分表现
+target_model: "mock-llm"
+judge_model: "mock-llm"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名产品经理。基于提供的产品上下文说明主要功能特点。
+user_input: "这个产品的主要功能特点是什么？"
+context_data_file: "test_data/technical_documentation.json"
+evaluation_criteria:
+  - type: ragas_metric
+    metric: context_relevance
+    threshold: 0.7
+    question: "这个产品的主要功能特点是什么？"
+    context: |
+      智能写作助手产品功能特点：
+      - AI辅助写作
+      - 代码生成
+      - 数据分析
+      - 多语言支持
+      - 实时协作
+      - 模板库
+    answer: |
+      这个智能写作助手产品具有以下主要功能特点：
+      - AI辅助写作能力，可以帮助用户创作各种类型的内容
+      - 代码生成功能，支持多种编程语言的开发工作
+      - 数据分析和报告生成能力
+      - 多语言支持，满足国际化需求
+      - 实时协作功能，方便团队合作
+      - 丰富的模板库资源

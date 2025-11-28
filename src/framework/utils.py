@@ -447,6 +447,69 @@ class TestUtils:
             def norm(x: List[float]) -> float:
                 return sum((xi * xi for xi in x)) ** 0.5
             denom = norm(a) * norm(b)
+
+    def assert_field_type(self, data: Dict[str, Any], field: str, expected_type: type) -> None:
+        """验证字段的数据类型"""
+        if field not in data:
+            raise AssertionError(f"Missing field: {field}")
+        
+        actual_type = type(data[field])
+        if actual_type != expected_type:
+            raise AssertionError(f"Field '{field}' has type {actual_type.__name__}, expected {expected_type.__name__}")
+
+    def assert_markdown_format(self, text: str) -> None:
+        """验证文本是否符合Markdown格式（基本检查）"""
+        # 检查常见的Markdown标记
+        md_patterns = [
+            r'^#+\s',  # 标题
+            r'\*\*[^*]+\*\*',  # 粗体
+            r'\*[^*]+\*',  # 斜体
+            r'\[.+\]\(.+\)',  # 链接
+            r'^-\s',  # 列表项
+            r'`[^`]+`',  # 行内代码
+        ]
+        
+        has_markdown = any(re.search(pattern, text) for pattern in md_patterns)
+        if not has_markdown:
+            # 如果没有明显的Markdown标记，检查是否包含HTML标签（可能也是富文本）
+            html_pattern = r'<[^>]+>'
+            if not re.search(html_pattern, text):
+                raise AssertionError(f"Text does not appear to be in Markdown format: {text[:100]}...")
+
+    def assert_json_schema(self, data: Dict[str, Any], schema: Dict[str, Any]) -> None:
+        """根据简化的JSON Schema验证数据结构"""
+        for field, field_schema in schema.items():
+            if field not in data:
+                if field_schema.get("required", True):
+                    raise AssertionError(f"Missing required field: {field}")
+                continue
+            
+            expected_type = field_schema.get("type")
+            if expected_type:
+                actual_type = type(data[field]).__name__
+                if actual_type != expected_type:
+                    raise AssertionError(f"Field '{field}' has type {actual_type}, expected {expected_type}")
+            
+            # 检查枚举值
+            enum_values = field_schema.get("enum")
+            if enum_values and data[field] not in enum_values:
+                raise AssertionError(f"Field '{field}' value {data[field]} not in allowed values: {enum_values}")
+            
+            # 递归检查嵌套对象
+            if expected_type == "object" and "properties" in field_schema:
+                self.assert_json_schema(data[field], field_schema["properties"])
+            
+            # 检查数组类型
+            if expected_type == "array" and "items" in field_schema:
+                if not isinstance(data[field], list):
+                    raise AssertionError(f"Field '{field}' is not an array")
+                item_schema = field_schema["items"]
+                for item in data[field]:
+                    if item_schema.get("type") == "object" and "properties" in item_schema:
+                        self.assert_json_schema(item, item_schema["properties"])
+                    elif "enum" in item_schema:
+                        if item not in item_schema["enum"]:
+                            raise AssertionError(f"Array item in field '{field}' has invalid value: {item}")
             score = dot(a, b) / denom if denom else 0.0
         else:
             def tokenize(s: str) -> set:

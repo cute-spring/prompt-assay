@@ -1,0 +1,31 @@
+test_id: RAGAS_R104
+description: 多指标失败示例
+target_model: "mock-llm"
+judge_model: "mock-llm"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名产品解说员。请回答，但不要基于提供的上下文。
+user_input: "请介绍产品的技术架构和主要特性"
+context_data_file: "test_data/technical_documentation.json"
+evaluation_criteria:
+  - type: ragas_metric
+    metric: faithfulness
+    threshold: 0.8
+    should_pass: false
+    question: "请介绍产品的技术架构和主要特性"
+    context: "微服务、React+TS、FastAPI、PostgreSQL、Redis、多LLM引擎"
+    answer: "该产品采用PHP单体架构，主要特性是UI皮肤、动画过渡和炫酷主题。"
+  - type: ragas_metric
+    metric: answer_relevance
+    threshold: 0.8
+    should_pass: false
+    question: "请介绍产品的技术架构和主要特性"
+    context: "上同"
+    answer: "产品有很漂亮的界面和很多用户喜欢的皮肤。"
+  - type: ragas_metric
+    metric: context_relevance
+    threshold: 0.8
+    should_pass: false
+    question: "请介绍产品的技术架构和主要特性"
+    context: "上同"
+    answer: "产品主要特点是配色好看，主题多。"

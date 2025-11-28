@@ -1,0 +1,56 @@
+name: "复杂JSON结构增强测试"
+description: "测试LLM生成包含多种字段类型的复杂JSON结构的能力"
+
+llm_client:
+  type: "ollama"
+  model: "llama3.2"
+
+prompt: |
+  请分析以下产品信息并生成详细的产品分析报告：
+  
+  {{context}}
+  
+  请以JSON格式返回分析结果，包含以下字段：
+  - status: 分析状态（success/failure/partial）
+  - summary_markdown: 详细的Markdown格式摘要
+  - confidence_score: 置信度分数（0-1之间）
+  - products: 产品列表，每个产品包含name、score和features
+  - metadata: 元信息，包含analysis_date和version
+  
+  请确保summary_markdown基于提供的上下文信息。
+
+context: |
+  产品名称: SmartWidget Pro
+  描述: 新一代智能小工具，具有AI功能、云端同步和跨平台支持
+  特点: 
+  - 人工智能驱动
+  - 实时数据同步  
+  - 多平台兼容（iOS, Android, Web）
+  - 高级安全加密
+  - 用户友好界面
+  
+  用户反馈:
+  - 评分: 4.5/5
+  - 正面评价: 功能强大，易于使用
+  - 负面评价: 偶尔同步延迟
+
+variables:
+  max_retries: 2
+
+evaluation_criteria:
+  - type: custom_python_check
+    path: "validators/complex_json_validator.py"
+    function: "validate_complex_product_analysis"
+
+  - type: keyword_check
+    must_include: ["SmartWidget", "AI", "同步", "安全"]
+    must_exclude: ["错误", "无法"]
+
+  - type: semantic_similarity
+    expected_answer: "SmartWidget Pro是一款具有人工智能功能的智能小工具，支持多平台同步和高级安全加密"
+    threshold: 0.7
+
+metadata:
+  category: "complex_json"
+  difficulty: "high"
+  expected_duration: "2m"

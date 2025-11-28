@@ -1,0 +1,19 @@
+test_id: RAGAS_R105
+description: 事实准确性严格阈值失败示例
+target_model: "mock-llm"
+judge_model: "mock-llm"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名财务分析师。回答时允许轻微偏差以接近边界得分。
+user_input: "公司2024年第三季度的业绩如何？"
+context_data_file: "test_data/market_research.json"
+evaluation_criteria:
+  - type: ragas_metric
+    metric: faithfulness
+    threshold: 0.9
+    should_pass: false
+    question: "公司2024年第三季度的业绩如何？"
+    context: |
+      公司报告2024年第三季度总收入增长8%，净利润率为18%。
+    answer: |
+      公司第三季度增长在7%到8%之间，净利润率约17%。

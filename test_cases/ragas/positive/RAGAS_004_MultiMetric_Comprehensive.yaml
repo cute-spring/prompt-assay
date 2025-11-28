@@ -1,0 +1,37 @@
+test_id: RAGAS_004
+description: 多指标综合评估测试 - 同时验证三种Ragas指标
+target_model: "mock-llm"
+judge_model: "mock-llm"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名架构师。基于提供的技术上下文回答架构和特性相关问题。
+user_input: "请详细介绍我们产品的技术架构和主要特性"
+context_data_file: "test_data/technical_documentation.json"
+evaluation_criteria:
+  - type: ragas_metric
+    metric: faithfulness
+    threshold: 0.7
+    question: "请详细介绍我们产品的技术架构和主要特性"
+    context: |
+      产品技术架构：微服务、React+TypeScript、FastAPI、PostgreSQL、Redis、多LLM引擎
+      主要特性：多提供商支持、智能路由、测试框架、监控告警、可扩展架构
+    answer: |
+      我们的产品采用现代化的技术架构和丰富的功能特性：
+      - 基于微服务架构，使用Docker进行容器化部署
+      - 前端采用React和TypeScript
+      - 后端使用Python FastAPI框架
+      - 数据库使用PostgreSQL，缓存使用Redis
+      - AI引擎集成多种模型提供商
+      特性包括多提供商支持、智能路由、内置测试框架、监控告警、可扩展架构
+  - type: ragas_metric
+    metric: answer_relevance
+    threshold: 0.7
+    question: "请详细介绍我们产品的技术架构和主要特性"
+    context: "同上"
+    answer: "同上"
+  - type: ragas_metric
+    metric: context_relevance
+    threshold: 0.7
+    question: "请详细介绍我们产品的技术架构和主要特性"
+    context: "同上"
+    answer: "同上"

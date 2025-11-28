@@ -1,0 +1,18 @@
+test_id: RAGAS_R201
+description: Ragas 阈值边界示例
+target_model: "mock-llm"
+judge_model: "mock-llm"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名产品专家。基于提供的上下文回答问题并控制答案细节以产生边界分数。
+user_input: "产品的核心功能是什么？"
+context_data_file: "test_data/technical_documentation.json"
+evaluation_criteria:
+  - type: ragas_metric
+    metric: faithfulness
+    threshold: 0.7
+    question: "产品的核心功能是什么？"
+    context: |
+      产品提供AI辅助写作、代码生成和数据分析功能。
+    answer: |
+      产品支持AI写作和代码生成功能。

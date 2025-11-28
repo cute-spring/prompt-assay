@@ -1,0 +1,28 @@
+test_id: RAGAS_R002
+description: Ragas 答案相关性高分示例
+target_model: "mock-llm"
+judge_model: "mock-llm"
+embedding_model: "ollama:nomic-embed-text:latest"
+system_prompt: |
+  你是一名平台开发工程师。基于项目上下文回答性能优化相关问题。
+user_input: "如何配置项目的环境变量？"
+context_data_file: "test_data/technical_documentation.json"
+evaluation_criteria:
+  - type: ragas_metric
+    metric: answer_relevance
+    threshold: 0.7
+    question: "如何配置项目的环境变量？"
+    context: |
+      项目使用环境变量来管理配置，包括：
+      - API密钥和端点配置
+      - 数据库连接字符串
+      - 日志级别和输出设置
+      - 功能开关和特性标志
+    answer: |
+      配置项目环境变量的步骤如下：
+      1. 创建.env文件或在系统环境变量中设置
+      2. 设置API_KEY和API_ENDPOINT用于服务认证
+      3. 配置DATABASE_URL用于数据库连接
+      4. 设置LOG_LEVEL控制日志输出详细程度
+      5. 使用特性标志如FEATURE_X_ENABLED来控制功能
+      确保所有敏感信息都通过环境变量管理，不要硬编码在代码中。

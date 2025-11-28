@@ -14,9 +14,10 @@ def load_test_cases() -> List[str]:
     base = os.path.join(os.getcwd(), "test_cases")
     paths: List[str] = []
     if os.path.isdir(base):
-        for name in os.listdir(base):
-            if name.endswith((".yaml", ".yml")):
-                paths.append(os.path.join(base, name))
+        for root, _, files in os.walk(base):
+            for name in files:
+                if name.endswith((".yaml", ".yml")):
+                    paths.append(os.path.join(root, name))
     return sorted(paths)
 
 
@@ -132,3 +133,29 @@ def test_llm_response(case_path, test_utils):
             text = output.get(field, "")
             max_toxicity = check.get("max_toxicity", 0.3)
             local_utils.assert_toxicity_free(text, max_toxicity)
+        elif check.get("type") == "ragas_metric":
+            try:
+                from src.extensions.ragas_integration import RagasLightweight
+            except Exception:
+                pytest.skip("Ragas integration not available")
+            if not RagasLightweight.is_available():
+                pytest.skip("Ragas not installed")
+            if hasattr(RagasLightweight, 'is_configured') and not RagasLightweight.is_configured():
+                pytest.skip("Ragas LLM/Embeddings not configured")
+            metric = check.get("metric", "faithfulness")
+            field = check.get("field", "summary_markdown")
+            threshold = float(check.get("threshold", 0.7))
+            expect_pass = bool(check.get("should_pass", True))
+            q_override = check.get("question")
+            a_override = check.get("answer")
+            c_override = check.get("context")
+            question = q_override if q_override is not None else spec.get("user_input", "")
+            answer = a_override if a_override is not None else output.get(field, "")
+            ctx = c_override if c_override is not None else context
+            import asyncio as _asyncio
+            score = _asyncio.run(RagasLightweight.evaluate_single(metric, question, answer, ctx))
+            passed = score >= threshold
+            if expect_pass and not passed:
+                raise AssertionError(f"Ragas {metric} score {score:.3f} below threshold {threshold:.3f}")
+            if not expect_pass and passed:
+                raise AssertionError(f"Ragas {metric} score {score:.3f} unexpectedly met threshold {threshold:.3f}")
