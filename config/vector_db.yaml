@@ -1,0 +1,32 @@
+# 向量数据库配置
+# 通过环境变量 VECTOR_DB_BACKEND 选择后端 (chroma|gcp)
+
+defaults:
+  backend: ${VECTOR_DB_BACKEND:chroma}
+  
+chroma:
+  persist_directory: ${CHROMA_PERSIST_DIR:./chroma_db}
+  anonymized_telemetry: false
+  
+gcp:
+  project_id: ${GCP_PROJECT_ID:}
+  location: ${GCP_LOCATION:us-central1}
+  index_endpoint: ${GCP_INDEX_ENDPOINT:}
+  deployed_index_id: ${GCP_DEPLOYED_INDEX_ID:}
+  
+# 连接配置
+connection:
+  timeout: ${VECTOR_DB_TIMEOUT:30}
+  retry_attempts: ${VECTOR_DB_RETRY_ATTEMPTS:3}
+  retry_delay: ${VECTOR_DB_RETRY_DELAY:1}
+
+# 性能配置
+performance:
+  batch_size: ${VECTOR_DB_BATCH_SIZE:100}
+  max_connections: ${VECTOR_DB_MAX_CONNECTIONS:10}
+  
+# 监控配置
+monitoring:
+  enabled: ${VECTOR_DB_MONITORING_ENABLED:true}
+  metrics_prefix: ${VECTOR_DB_METRICS_PREFIX:vector_db}
+  health_check_interval: ${VECTOR_DB_HEALTH_CHECK_INTERVAL:60}

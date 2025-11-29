@@ -1,0 +1,65 @@
+# RAG查询重写测试用例 - 信用卡问题综合处理
+# ID: RQR_204
+# 类别: 金融领域测试 - 信用卡业务
+# 优先级: high
+# 标签: [financial, credit-card, troubleshooting, coreference]
+
+metadata:
+  id: RQR_204
+  name: 信用卡问题综合处理 - 指代消解挑战
+  category: financial_banking
+  priority: high
+  tags: [financial, credit-card, troubleshooting, coreference, complex]
+  description: 测试信用卡问题处理对话中多问题交叉、指代消解和时序理解的综合能力
+
+conversation:
+  history:
+    - role: user
+      content: "我的信用卡最近有问题"
+    - role: assistant
+      content: "具体是什么问题呢？交易失败、盗刷还是其他？"
+    - role: user
+      content: "上周在国外消费被拒绝了，然后这周额度突然降低了"
+    - role: assistant
+      content: "国外消费具体在哪个国家？消费金额多大？"
+    - role: user
+      content: "在日本，买了10万日元的电子产品，大概5000人民币"
+    - role: assistant
+      content: "额度降低前有没有收到通知？最近还款情况如何？"
+    - role: user
+      content: "没有通知，我一直按时还款，信用记录很好"
+    - role: assistant
+      content: "有没有申请过临时额度调整或其他业务？"
+    - role: user
+      content: "一个月前申请过临时额度，但已经恢复了"
+  current_query: "那现在该怎么办？"
+
+corpus_spec:
+  domain: "金融银行业"
+  index_language: "zh"
+  context_data_file: "test_data/financial/credit_cards.json"
+  gold_chunk_ids: ["overseas_transaction_issues_001", "credit_limit_reduction_002", "card_problem_resolution_003", "fraud_protection_004"]
+
+rewrite_spec:
+  expected_rewrite: "信用卡国外消费日本10万日元电子产品被拒绝交易失败额度突然降低没有通知一直按时还款信用记录良好一个月前申请过临时额度已恢复问题解决方案处理办法；信用卡境外交易失败额度降低解决方案日本消费被拒信用额度下降处理；信用卡问题处理国外交易失败额度减少信用良好"
+  constraints:
+    - must_include: ["解决方案", "处理", "国外消费", "额度降低", "信用记录"]
+    - must_exclude: ["申请", "通知", "临时额度"]
+    - coreference_resolution: true
+    - financial_terms:
+        国外消费: ["境外交易", "海外消费", "overseas spending"]
+        额度降低: ["信用额度下降", "限额减少", "credit limit reduction"]
+
+retrieval_eval:
+  top_k: 5
+  metrics:
+    recall_at_k_min: 0.9
+    precision_at_k_min: 0.8
+    mrr_min: 0.85
+    ndcg_min: 0.88
+
+ragas_eval:
+  enabled: true
+  metrics:
+    context_relevance_min: 0.91
+    faithfulness_min: 0.87

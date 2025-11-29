@@ -1,0 +1,71 @@
+# RAG查询重写测试用例 - 拼写纠正
+# ID: RQR_003
+# 类别: 基础功能测试 - 拼写纠正
+# 优先级: high
+# 标签: [rewrite, spelling, correction, ecommerce]
+
+metadata:
+  id: RQR_003
+  name: 拼写纠正 - 电商商品搜索
+  category: 基础功能
+  subcategory: 拼写纠正
+  priority: high
+  tags: [rewrite, spelling, correction, ecommerce]
+  description: 测试常见拼写错误的自动纠正能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history: []
+  current_query: "我想了解退款政策和手鸡费退还"
+
+corpus_spec:
+  domain: "金融银行业"
+  index_language: "zh"
+  context_data_file: "test_data/financial/banking_policies.json"
+  gold_chunk_ids: ["policy_refund_001", "policy_return_002"]
+
+rewrite_spec:
+  expected_rewrite: "我想了解退款政策和手续费退还"
+  constraints:
+    - must_include: ["退款", "政策", "手续费", "退还"]
+    - must_exclude: ["手鸡", "错别字"]
+    - spelling_corrections:
+        手鸡: "手续费"
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "苹果手机"
+    - "华为手提电脑"
+    - "华为笔记本电脑"
+  
+  required_terms:
+    - "苹果"
+    - "华为"
+    - "手机"
+    - "电脑"
+    - "笔记本电脑"
+  
+  prohibited_terms:
+    - "手鸡"
+    - "手提电脑"
+  
+  spelling_correction: true
+  synonym_expansion: false
+  coreference_resolution: false
+  ambiguity_resolution: false
+
+execution:
+  timeout: 30
+  retry_count: 2
+  skip: false
+  environment: "test"
+
+notes: |
+  测试常见的拼音输入法导致的拼写错误纠正
+  - "手鸡" → "手机" (常见拼音输入错误)
+  - "手提电脑" → "笔记本电脑" (术语标准化)
+  验证系统能够正确纠正拼写错误并返回相关商品

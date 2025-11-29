@@ -1,0 +1,64 @@
+# RAG查询重写测试用例 - 财富管理综合咨询
+# ID: RQR_203
+# 类别: 金融领域测试 - 财富管理
+# 优先级: high
+# 标签: [financial, wealth-management, investment, multi-intent]
+
+metadata:
+  id: RQR_203
+  name: 财富管理综合咨询 - 多意图理解
+  category: financial_wealth_management
+  priority: high
+  tags: [financial, wealth-management, investment, multi-intent, complex]
+  description: 测试复杂财富管理对话中多个投资目标、风险偏好和时间维度的综合理解和查询重写能力
+
+conversation:
+  history:
+    - role: user
+      content: "我想规划一下家庭资产配置"
+    - role: assistant
+      content: "您目前的资产状况如何？投资经验丰富吗？"
+    - role: user
+      content: "有200万流动资金，投资经验5年，能承受中等风险"
+    - role: assistant
+      content: "投资目标是什么？短期收益还是长期增值？"
+    - role: user
+      content: "希望3年内有稳定收益，同时为10年后退休做准备"
+    - role: assistant
+      content: "对哪些投资品种比较熟悉？股票、基金、债券还是保险？"
+    - role: user
+      content: "主要投资过基金和银行理财，对信托不太了解"
+    - role: assistant
+      content: "需要流动性吗？有没有紧急用钱的可能？"
+    - role: user
+      content: "需要保留50万应急资金，其他可以中长期投资"
+  current_query: "那该怎么分配比较好？"
+
+corpus_spec:
+  domain: "金融财富管理"
+  index_language: "zh"
+  context_data_file: "test_data/financial/wealth_management.json"
+  gold_chunk_ids: ["asset_allocation_strategy_001", "investment_portfolio_models_002", "risk_balanced_strategy_003", "retirement_planning_004"]
+
+rewrite_spec:
+  expected_rewrite: "200万流动资金投资经验5年中等风险承受能力3年内稳定收益10年后退休准备熟悉基金银行理财不了解信托需要50万应急资金其他中长期投资资产配置分配方案；家庭资产配置方案200万流动资金中等风险3年收益10年退休50万应急资金；投资组合分配策略中等风险基金银行理财中长期投资退休规划"
+  constraints:
+    - must_include: ["资产配置", "分配", "投资组合", "应急资金", "中长期"]
+    - must_exclude: ["股票", "保险", "信托"]
+    - financial_terms:
+        资产配置: ["资产分配", "投资配置", "portfolio allocation"]
+        应急资金: ["备用金", "流动性储备", "emergency fund"]
+
+retrieval_eval:
+  top_k: 5
+  metrics:
+    recall_at_k_min: 0.9
+    precision_at_k_min: 0.8
+    mrr_min: 0.85
+    ndcg_min: 0.88
+
+ragas_eval:
+  enabled: true
+  metrics:
+    context_relevance_min: 0.92
+    faithfulness_min: 0.88

@@ -1,0 +1,65 @@
+# RAG查询重写测试用例 - 房贷转按揭复杂咨询
+# ID: RQR_206
+# 类别: 金融领域测试 - 房贷业务
+# 优先级: high
+# 标签: [financial, mortgage, refinancing, complex, calculation]
+
+metadata:
+  id: RQR_206
+  name: 房贷转按揭复杂咨询 - 多因素综合决策
+  category: financial_banking
+  priority: high
+  tags: [financial, mortgage, refinancing, complex, calculation, decision]
+  description: 测试房贷转按揭对话中利率比较、费用计算、资格评估等多因素综合理解和查询重写能力
+
+conversation:
+  history:
+    - role: user
+      content: "我想咨询房贷转按揭的事情"
+    - role: assistant
+      content: "您目前的贷款情况如何？哪个银行？利率多少？"
+    - role: user
+      content: "在建行，贷款150万，还剩20年，利率4.8%"
+    - role: assistant
+      content: "想转到哪个银行？他们提供的利率是多少？"
+    - role: user
+      content: "看到工行有3.9%的优惠利率，但不知道划不划算"
+    - role: assistant
+      content: "转按揭会有手续费、评估费等成本，您了解吗？"
+    - role: user
+      content: "听说大概要2-3万费用，但具体不太清楚"
+    - role: assistant
+      content: "您的房产估值多少？贷款余额还剩多少？"
+    - role: user
+      content: "房子现在值300万，贷款还剩120万左右"
+  current_query: "值不值得转？"
+
+corpus_spec:
+  domain: "金融银行业"
+  index_language: "zh"
+  context_data_file: "test_data/financial/mortgage_refinancing.json"
+  gold_chunk_ids: ["refinancing_calculator_001", "cost_benefit_analysis_002", "mortgage_comparison_003", "break_even_calculation_004"]
+
+rewrite_spec:
+  expected_rewrite: "房贷转按揭建行贷款150万还剩20年利率4.8%转到工行利率3.9%手续费评估费2-3万成本房产估值300万贷款余额120万值不值得转成本效益分析；房贷转按揭划算性计算4.8%到3.9%利率节省2-3万费用300万估值120万余额；抵押贷款转按揭决策分析费用成本节省比较"
+  constraints:
+    - must_include: ["值不值得", "划算", "成本效益", "分析", "比较"]
+    - must_exclude: ["具体", "听说", "左右"]
+    - financial_calculation: true
+    - financial_terms:
+        转按揭: ["房贷转移", "贷款转按", "mortgage refinancing"]
+        成本效益分析: ["费用收益分析", "划算性计算", "cost benefit analysis"]
+
+retrieval_eval:
+  top_k: 5
+  metrics:
+    recall_at_k_min: 0.9
+    precision_at_k_min: 0.8
+    mrr_min: 0.85
+    ndcg_min: 0.88
+
+ragas_eval:
+  enabled: true
+  metrics:
+    context_relevance_min: 0.92
+    faithfulness_min: 0.88

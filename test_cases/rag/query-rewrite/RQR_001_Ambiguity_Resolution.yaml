@@ -1,0 +1,70 @@
+# RAG查询重写测试用例 - 歧义性处理
+# ID: RQR_001
+# 类别: 基础功能测试 - 歧义性处理
+# 优先级: high
+# 标签: [rewrite, retrieval, ambiguity, financial]
+
+metadata:
+  id: RQR_001
+  name: 歧义性锚定 - 退款政策
+  category: ambiguity
+  priority: high
+  tags: [rewrite, retrieval, synonyms, financial]
+  description: 测试模糊查询"退款"在金融场景下的歧义性处理
+
+conversation:
+  history:
+    - role: user
+      content: "你好"
+    - role: assistant  
+      content: "您好，请问有什么可以帮您？"
+    - role: user
+      content: "关于账户的问题"
+  current_query: "退款？"
+
+corpus_spec:
+  domain: "金融银行业"
+  index_language: "zh"
+  context_data_file: "test_data/financial/banking_policies.json"
+  gold_chunk_ids: ["policy_refund_001", "policy_return_002", "policy_fee_003"]
+
+rewrite_spec:
+  expected_rewrite: "银行账户退款政策；信用卡退款流程；手续费退还规定"
+  constraints:
+    - must_include: ["退款", "政策", "流程"]
+    - must_exclude: ["电商", "商品"]
+    - synonyms_map:
+        退款: ["退还",返还", "退回"]
+        政策: ["规定", "条款", "规则"]
+
+retrieval_eval:
+  top_k: 5
+  metrics:
+    recall_at_k_min: 0.8
+    precision_at_k_min: 0.6
+    mrr_min: 0.7
+    ndcg_min: 0.75
+    compliance_score_min: 0.9
+
+ragas_eval:
+  enabled: true
+  metrics:
+    context_relevance_min: 0.8
+    answer_relevance_min: 0.8
+    faithfulness_min: 0.85
+
+financial_specific:
+  regulatory_compliance: true
+  risk_disclosure: true
+  appropriateness_check: true
+  data_privacy: true
+
+performance:
+  max_response_time_ms: 2000
+  max_retrieval_time_ms: 1000
+
+environment:
+  target_model: "mock-llm"
+  embedding_model: "text-embedding-ada-002"
+  vector_db_backend: "chroma"
+  test_env: "development"

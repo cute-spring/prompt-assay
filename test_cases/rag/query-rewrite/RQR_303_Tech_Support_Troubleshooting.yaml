@@ -1,0 +1,64 @@
+# RAG查询重写测试用例 - 技术支持问题排查
+# ID: RQR_303
+# 类别: 高级功能测试 - 技术问题排查
+# 优先级: high
+# 标签: [rewrite, tech-support, troubleshooting, multi-step]
+
+metadata:
+  id: RQR_303
+  name: 技术支持问题排查 - 多步骤诊断
+  category: 高级功能
+  subcategory: 技术问题排查
+  priority: high
+  tags: [rewrite, tech-support, troubleshooting, multi-step]
+  description: 测试多轮技术问题排查对话中问题信息的综合理解和查询重写能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history:
+    - role: user
+      content: "我的电脑无法连接到WiFi"
+    - role: assistant
+      content: "请检查WiFi开关是否打开，其他设备能连接吗？"
+    - role: user
+      content: "WiFi开关是开的，手机可以正常连接"
+    - role: assistant
+      content: "尝试重启路由器和电脑，问题解决了吗？"
+    - role: user
+      content: "重启过了，还是不行，显示身份验证问题"
+  current_query: "网络驱动程序需要更新吗？"
+
+corpus_spec:
+  domain: "技术开发"
+  index_language: "zh"
+  context_data_file: "test_data/technical_documentation.json"
+  gold_chunk_ids: ["tech_wifi_troubleshooting_001", "tech_driver_update_002", "tech_authentication_issue_003"]
+
+rewrite_spec:
+  expected_rewrite: "电脑无法连接WiFi WiFi开关已开其他设备正常 重启无效 显示身份验证问题 网络驱动程序更新；WiFi连接故障身份验证错误驱动程序更新解决方案；无线网络身份验证失败驱动更新排查"
+  constraints:
+    - must_include: ["WiFi连接", "身份验证问题", "驱动程序更新", "重启无效", "其他设备正常"]
+    - troubleshooting_steps:
+        - problem: "无法连接WiFi"
+        - attempted_solutions: ["检查WiFi开关", "重启路由器电脑"]
+        - current_status: "身份验证问题"
+        - proposed_solution: "更新网络驱动程序"
+        - environment: "其他设备正常"
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "WiFi连接"
+    - "身份验证"
+    - "驱动程序"
+    - "网络故障"
+    - "排查步骤"
+  
+  required_terms:
+    - "WiFi"
+    - "身份验证"
+    - "驱动"
+    - "更新"

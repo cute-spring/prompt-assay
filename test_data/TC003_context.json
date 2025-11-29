@@ -1,5 +1,6 @@
 [
   {
+    "id": "tc003_product_a",
     "source": "product_catalog",
     "content": "Product A is a reliable widget popular among customers for daily use. It has an excellent quality score of 92/100."
   },

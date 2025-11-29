@@ -1,13 +1,16 @@
 [
   {
+    "id": "market_smartphone_trends_2024",
     "source": "industry_report",
     "content": "2024年智能手机市场趋势：AI功能成为主要差异化因素，折叠屏手机增长迅速，可持续性设计受到消费者关注。"
   },
   {
+    "id": "market_consumer_survey_2024",
     "source": "consumer_survey",
     "content": "消费者购买决策因素：相机质量(45%)、电池续航(38%)、AI功能(32%)、价格(28%)、品牌声誉(25%)。"
   },
   {
+    "id": "market_competitor_analysis",
     "source": "competitor_analysis",
     "content": "主要竞争对手动态：苹果专注于生态系统整合，三星强调相机创新，谷歌推动AI原生体验，华为聚焦折叠屏技术。"
   },

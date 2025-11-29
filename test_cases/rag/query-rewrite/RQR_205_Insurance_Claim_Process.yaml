@@ -1,0 +1,65 @@
+# RAG查询重写测试用例 - 保险理赔复杂流程
+# ID: RQR_205
+# 类别: 金融领域测试 - 保险业务
+# 优先级: high
+# 标签: [financial, insurance, claim, process, multi-step]
+
+metadata:
+  id: RQR_205
+  name: 保险理赔复杂流程 - 多步骤时序理解
+  category: financial_insurance
+  priority: high
+  tags: [financial, insurance, claim, process, multi-step, temporal]
+  description: 测试保险理赔对话中多步骤流程、时间顺序和文档要求的综合理解能力
+
+conversation:
+  history:
+    - role: user
+      content: "我需要申请医疗保险理赔"
+    - role: assistant
+      content: "请问是什么类型的医疗费用？门诊还是住院？"
+    - role: user
+      content: "是住院手术，心脏支架植入"
+    - role: assistant
+      content: "手术是什么时候进行的？在哪家医院？"
+    - role: user
+      content: "上个月15号在协和医院做的手术"
+    - role: assistant
+      content: "总费用多少？社保报销了吗？"
+    - role: user
+      content: "总费用8万，社保报了3万，自费5万"
+    - role: assistant
+      content: "有没有其他商业保险？这是首次理赔吗？"
+    - role: user
+      content: "只有你们这一份商业保险，去年理赔过一次门诊"
+  current_query: "需要哪些材料和步骤？"
+
+corpus_spec:
+  domain: "金融保险业"
+  index_language: "zh"
+  context_data_file: "test_data/financial/insurance_claims.json"
+  gold_chunk_ids: ["medical_claim_process_001", "hospitalization_documents_002", "claim_timeline_003", "document_checklist_004"]
+
+rewrite_spec:
+  expected_rewrite: "医疗保险理赔住院手术心脏支架植入上个月15号协和医院总费用8万社保报销3万自费5万只有一份商业保险去年理赔过门诊需要材料步骤流程；住院医疗理赔申请材料流程心脏支架手术协和医院社保报销后理赔；保险理赔文档要求住院手术费用明细社保结算单"
+  constraints:
+    - must_include: ["材料", "步骤", "流程", "住院手术", "社保报销"]
+    - must_exclude: ["门诊", "去年", "费用"]
+    - temporal_understanding: true
+    - financial_terms:
+        社保报销: ["医保结算", "基本医疗报销", "social insurance reimbursement"]
+        住院手术: ["手术治疗", "住院医疗", "hospitalization surgery"]
+
+retrieval_eval:
+  top_k: 5
+  metrics:
+    recall_at_k_min: 0.9
+    precision_at_k_min: 0.8
+    mrr_min: 0.85
+    ndcg_min: 0.88
+
+ragas_eval:
+  enabled: true
+  metrics:
+    context_relevance_min: 0.93
+    faithfulness_min: 0.89

@@ -1,0 +1,77 @@
+# RAG查询重写测试用例 - 金融核心业务
+# ID: RQR_201
+# 类别: 金融领域测试 - 银行业务
+# 优先级: high
+# 标签: [financial, banking, deposit, rates]
+
+metadata:
+  id: RQR_201
+  name: 银行存款利率查询
+  category: financial_banking
+  priority: high
+  tags: [financial, banking, deposit, interest-rates]
+  description: 测试银行存款利率相关查询的重写和检索效果
+
+conversation:
+  history:
+    - role: user
+      content: "我想了解存款产品"
+    - role: assistant  
+      content: "我们提供活期存款、定期存款、大额存单等多种存款产品"
+  current_query: "定期利率多少？"
+
+corpus_spec:
+  domain: "金融银行业"
+  index_language: "zh"
+  context_data_file: "test_data/financial/banking_deposits.json"
+  gold_chunk_ids: ["deposit_term_rates_001", "deposit_products_002", "rate_schedule_003"]
+
+rewrite_spec:
+  expected_rewrite: "银行定期存款利率；定期存款年化收益；各期限定存利率表"
+  constraints:
+    - must_include: ["定期存款", "利率", "年化"]
+    - must_exclude: ["活期", "贷款"]
+    - financial_terms:
+        利率: ["利息", "收益率"]
+        定期存款: ["定存", "定期"]
+
+retrieval_eval:
+  top_k: 5
+  metrics:
+    recall_at_k_min: 0.9
+    precision_at_k_min: 0.8
+    mrr_min: 0.85
+    ndcg_min: 0.88
+    compliance_score_min: 0.95
+
+ragas_eval:
+  enabled: true
+  metrics:
+    context_relevance_min: 0.9
+    answer_relevance_min: 0.9
+    faithfulness_min: 0.92
+
+financial_specific:
+  regulatory_compliance: true
+  risk_disclosure: true
+  appropriateness_check: true
+  data_privacy: true
+  disclaimer_required: true
+
+performance:
+  max_response_time_ms: 1000
+  max_retrieval_time_ms: 500
+
+environment:
+  target_model: "qwen3:0.6b"
+  embedding_model: "nomic-embed-text:latest"
+  vector_db_backend: "chroma"
+  test_env: "development"
+  llm_provider: "ollama"
+
+# 金融监管要求
+regulatory_requirements:
+  - "需包含风险提示"
+  - "利率信息需要准确无误"
+  - "需要注明利率更新时间"
+  - "必须包含'投资有风险'的提示"

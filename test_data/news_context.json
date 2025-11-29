@@ -1,14 +1,22 @@
 [
   {
+    "id": "news_stock_001",
+    "source": "financial_news",
+    "content": "上周五股市行情：上证指数上涨1.2%，深证成指上涨0.8%，创业板指上涨2.1%。科技股表现强劲，AI概念股集体大涨。"
+  },
+  {
+    "id": "news_finance_002",
+    "source": "finance_news",
+    "content": "今日早上财经新闻：央行宣布维持基准利率不变，人民币汇率保持稳定。银行业绩报告显示净利润增长，不良贷款率下降。"
+  },
+  {
+    "id": "news_market_003",
+    "source": "market_news",
+    "content": "股票市场分析：近期市场波动加大，投资者情绪谨慎。机构建议关注业绩稳定、估值合理的蓝筹股和成长性好的科技股。"
+  },
+  {
+    "id": "news_apple_q3_2024",
     "source": "financial_report",
     "content": "2024年第三季度，苹果公司营收达到895亿美元，同比增长8%。iPhone销量为4800万台，Mac销量为550万台。"
-  },
-  {
-    "source": "market_analysis", 
-    "content": "智能手机市场整体增长放缓，但高端机型需求保持稳定。消费者更倾向于购买具有更长使用寿命的设备。"
-  },
-  {
-    "source": "company_announcement",
-    "content": "苹果公司宣布将在2025年推出新一代iPhone，重点改进电池续航和相机性能。预计售价将保持现有水平。"
   }
 ]

@@ -1,0 +1,62 @@
+# RAG查询重写测试用例模板
+# 版本: 1.0
+# 创建日期: 2024-12-29
+
+# ==================== 元数据部分 ====================
+metadata:
+  id: RQR_XXX                    # 测试用例唯一标识符 (必填)
+  name: "测试用例名称"            # 测试用例描述性名称 (必填)
+  category: "功能类别"           # 基础功能/高级功能/领域特定 (必填)
+  subcategory: "子类别"          # 歧义处理/指代消解/拼写纠正等
+  priority: "high"               # 优先级: high/medium/low (必填)
+  tags: []                       # 功能标签列表
+  description: "测试用例详细描述" # 测试目标和场景说明
+  created_date: "2024-12-29"     # 创建日期
+  last_modified: "2024-12-29"    # 最后修改日期
+
+# ==================== 对话上下文 ====================
+conversation:
+  history:                       # 对话历史记录 (可选)
+    - role: "user"               # 角色: user/assistant
+      content: "用户对话内容"
+    - role: "assistant"
+      content: "助手回复内容"
+  current_query: "当前查询语句"   # 需要重写的当前查询 (必填)
+
+# ==================== 知识库配置 ====================
+corpus_spec:
+  domain: "领域名称"             # 知识库所属领域 (必填)
+  index_language: "zh"           # 索引语言: zh/en等 (必填)
+  context_data_file: "test_data/financial/banking_policies.json" # 测试数据JSON文件路径
+  gold_chunk_ids: []             # 预期检索到的标准文档ID列表
+  collection_metadata:           # 向量数据库集合元数据 (可选)
+    description: "集合描述"
+    category: "分类"
+    domain: "领域"
+
+# ==================== 重写验证标准 ====================
+validation:
+  expected_patterns:            # 预期重写模式 (可选)
+    - "pattern1"
+    - "pattern2"
+  
+  required_terms: []              # 必须包含的术语列表
+  prohibited_terms: []           # 必须排除的术语列表
+  
+  # 功能特定验证条件
+  spelling_correction: false      # 是否需要拼写纠正验证
+  synonym_expansion: false       # 是否需要同义词扩展验证
+  coreference_resolution: false  # 是否需要指代消解验证
+  ambiguity_resolution: false    # 是否需要歧义处理验证
+
+# ==================== 执行配置 ====================
+execution:
+  timeout: 30                    # 执行超时时间(秒)
+  retry_count: 2                 # 重试次数
+  skip: false                    # 是否跳过该测试
+  environment: "test"            # 执行环境: test/staging/prod
+
+# ==================== 备注信息 ====================
+notes: |
+  额外的测试说明和备注信息
+  可以多行描述测试用例的特殊要求

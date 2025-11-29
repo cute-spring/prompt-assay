@@ -1,0 +1,27 @@
+[
+  {
+    "id": "course_python_001",
+    "source": "course_catalog",
+    "content": "Python编程入门课程：从基础语法到面向对象编程，包含实战项目。适合零基础学习者，课时30小时。"
+  },
+  {
+    "id": "tutorial_programming_002",
+    "source": "learning_resource",
+    "content": "编程教程资源：提供Python、Java、JavaScript等语言的详细教程和代码示例，包含练习题和答案。"
+  },
+  {
+    "id": "resource_learning_003",
+    "source": "education_portal",
+    "content": "学习资料下载：包含电子书籍、视频教程、编程练习题库等资源，支持多种编程语言和技术栈。"
+  },
+  {
+    "id": "course_advanced_004",
+    "source": "advanced_course",
+    "content": "高级Python编程：涵盖数据分析、机器学习、Web开发等高级主题，需要基础编程经验。"
+  },
+  {
+    "id": "tutorial_web_005",
+    "source": "web_development",
+    "content": "Web开发教程：HTML、CSS、JavaScript全栈开发，包含前端框架和后端技术实战项目。"
+  }
+]

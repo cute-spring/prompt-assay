@@ -1,0 +1,64 @@
+# RAG查询重写测试用例 - 复杂贷款申请咨询
+# ID: RQR_202
+# 类别: 金融领域测试 - 贷款业务
+# 优先级: high
+# 标签: [financial, banking, loan, application, multi-turn]
+
+metadata:
+  id: RQR_202
+  name: 复杂贷款申请咨询 - 多轮对话理解
+  category: financial_banking
+  priority: high
+  tags: [financial, banking, loan, application, multi-turn, coreference]
+  description: 测试多轮贷款咨询对话中用户需求、资格条件和产品偏好的综合理解和查询重写能力
+
+conversation:
+  history:
+    - role: user
+      content: "我想申请个人贷款"
+    - role: assistant
+      content: "请问您需要多少金额？用途是什么？"
+    - role: user
+      content: "大概20万左右，用于房屋装修"
+    - role: assistant
+      content: "您的月收入是多少？有稳定的工作吗？"
+    - role: user
+      content: "月收入2万，在互联网公司工作3年了"
+    - role: assistant
+      content: "有房产或其他抵押物吗？期望的贷款期限？"
+    - role: user
+      content: "有一套自住房，没有抵押。希望3年还清"
+    - role: assistant
+      content: "您更看重利率低还是审批快？"
+    - role: user
+      content: "利率优先，但最好一个月内能放款"
+  current_query: "那需要准备哪些材料？"
+
+corpus_spec:
+  domain: "金融银行业"
+  index_language: "zh"
+  context_data_file: "test_data/financial/banking_loans.json"
+  gold_chunk_ids: ["loan_application_docs_001", "personal_loan_requirements_002", "documents_checklist_003", "income_verification_004"]
+
+rewrite_spec:
+  expected_rewrite: "20万个人贷款房屋装修用途月收入2万互联网公司工作3年有自住房无抵押3年期限利率优先1个月内放款需要准备材料清单；个人贷款申请材料要求月收入2万房屋装修自住房无抵押；贷款申请文档准备收入证明工作证明房产证明"
+  constraints:
+    - must_include: ["材料", "准备", "收入证明", "工作证明", "房产证明"]
+    - must_exclude: ["利率", "审批", "期限"]
+    - financial_terms:
+        材料: ["文档", "文件", "资料"]
+        收入证明: ["工资流水", "收入流水", "薪资证明"]
+
+retrieval_eval:
+  top_k: 5
+  metrics:
+    recall_at_k_min: 0.9
+    precision_at_k_min: 0.8
+    mrr_min: 0.85
+    ndcg_min: 0.88
+
+ragas_eval:
+  enabled: true
+  metrics:
+    context_relevance_min: 0.9
+    faithfulness_min: 0.85

@@ -35,7 +35,8 @@ def test_llm_response(case_path, test_utils):
 
     context = "\n".join(str(chunk.get("content", "")) for chunk in chunks)
 
-    target = spec.get("target_model", "mock-llm")
+    # Global override: environment variable takes precedence over test case target_model
+    target = os.getenv("TEST_LLM_TARGET", spec.get("target_model", "mock-llm"))
     embedding_model = spec.get("embedding_model")
     if isinstance(embedding_model, str) and ":" in embedding_model:
         # normalize provider-prefixed embedding model like "ollama:nomic-embed-text:latest"

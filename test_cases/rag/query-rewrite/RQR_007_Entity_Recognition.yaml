@@ -1,0 +1,78 @@
+# RAG查询重写测试用例 - 实体识别
+# ID: RQR_007
+# 类别: 基础功能测试 - 实体识别
+# 优先级: high
+# 标签: [rewrite, entity, recognition, legal]
+
+metadata:
+  id: RQR_007
+  name: 实体识别 - 法律法规查询
+  category: 基础功能
+  subcategory: 实体识别
+  priority: high
+  tags: [rewrite, entity, recognition, legal]
+  description: 测试命名实体识别和标准化能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history: []
+  current_query: "民法典中关于合同违约的规定有哪些"
+
+corpus_spec:
+  domain: "法律法规"
+  index_language: "zh"
+  context_data_file: "test_data/legal_documents.json"
+  gold_chunk_ids: ["law_civil_code_001", "contract_breach_002", "legal_provision_003"]
+
+rewrite_spec:
+  expected_rewrite: "中华人民共和国民法典合同违约条款；合同法违约责任规定；违约法律后果"
+  constraints:
+    - must_include: ["民法典", "合同", "违约", "责任", "规定"]
+    - entity_recognition:
+        - type: "LAW"
+          value: "民法典"
+          normalized: "中华人民共和国民法典"
+        - type: "LEGAL_CONCEPT"
+          value: "合同违约"
+          normalized: "合同违约责任"
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "民法典"
+    - "合同违约"
+    - "违约责任"
+    - "合同法"
+    - "法律规定"
+  
+  required_terms:
+    - "民法典"
+    - "合同"
+    - "违约"
+    - "规定"
+    - "条款"
+    - "法律"
+  
+  prohibited_terms: []
+  
+  spelling_correction: false
+  synonym_expansion: true
+  coreference_resolution: false
+  ambiguity_resolution: false
+
+execution:
+  timeout: 30
+  retry_count: 2
+  skip: false
+  environment: "test"
+
+notes: |
+  测试命名实体识别和标准化：
+  - 识别法律实体："民法典"
+  - 识别法律概念："合同违约"
+  - 扩展到相关术语："违约责任"、"合同法"
+  - 保持法律术语的准确性
+  验证系统能够正确识别法律实体并生成专业的法律检索查询

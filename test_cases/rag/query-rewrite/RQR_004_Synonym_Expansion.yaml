@@ -1,0 +1,74 @@
+# RAG查询重写测试用例 - 同义词扩展
+# ID: RQR_004
+# 类别: 基础功能测试 - 同义词扩展
+# 优先级: high
+# 标签: [rewrite, synonym, expansion, medical]
+
+metadata:
+  id: RQR_004
+  name: 同义词扩展 - 医疗症状描述
+  category: 基础功能
+  subcategory: 同义词扩展
+  priority: high
+  tags: [rewrite, synonym, expansion, medical]
+  description: 测试医学术语同义词的扩展能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history: []
+  current_query: "我头疼发烧咳嗽怎么办"
+
+corpus_spec:
+  domain: "医疗健康"
+  index_language: "zh"
+  context_data_file: "test_data/medical_symptoms.json"
+  gold_chunk_ids: ["symptom_headache_001", "symptom_fever_002", "symptom_cough_003"]
+
+rewrite_spec:
+  expected_rewrite: "我头痛发热咳嗽应该怎么办；感冒症状处理；上呼吸道感染治疗方法"
+  constraints:
+    - must_include: ["头痛", "发热", "咳嗽", "感冒", "呼吸道"]
+    - synonyms_map:
+        头疼: ["头痛", "头部疼痛"]
+        发烧: ["发热", "体温升高"]
+        怎么办: ["如何处理", "治疗方法", "应对措施"]
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "头痛"
+    - "发热"
+    - "咳嗽"
+    - "感冒症状"
+    - "上呼吸道感染"
+  
+  required_terms:
+    - "头痛|头疼"
+    - "发热|发烧"
+    - "咳嗽"
+    - "感冒"
+    - "治疗"
+    - "怎么办"
+  
+  prohibited_terms: []
+  
+  spelling_correction: false
+  synonym_expansion: true
+  coreference_resolution: false
+  ambiguity_resolution: false
+
+execution:
+  timeout: 30
+  retry_count: 2
+  skip: false
+  environment: "test"
+
+notes: |
+  测试医学术语同义词扩展能力：
+  - "头疼" → "头痛" (术语标准化)
+  - "发烧" → "发热" (医学术语)
+  - 扩展相关症状和疾病术语
+  验证系统能够理解口语化表达并扩展到专业术语

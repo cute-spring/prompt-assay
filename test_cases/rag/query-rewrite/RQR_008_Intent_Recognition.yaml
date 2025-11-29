@@ -1,0 +1,80 @@
+# RAG查询重写测试用例 - 意图识别
+# ID: RQR_008
+# 类别: 基础功能测试 - 意图识别
+# 优先级: high
+# 标签: [rewrite, intent, recognition, general]
+
+metadata:
+  id: RQR_008
+  name: 意图识别 - 多意图复杂查询
+  category: 基础功能
+  subcategory: 意图识别
+  priority: high
+  tags: [rewrite, intent, recognition, general]
+  description: 测试多意图复杂查询的理解和处理能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history: []
+  current_query: "帮我找一下最近三个月的人工智能发展趋势报告，最好是PDF格式的，要有数据分析和市场预测"
+
+corpus_spec:
+  domain: "综合技术"
+  index_language: "zh"
+  context_data_file: "test_data/technical_reports.json"
+  gold_chunk_ids: ["report_ai_trends_001", "analysis_market_002", "prediction_tech_003"]
+
+rewrite_spec:
+  expected_rewrite: "人工智能发展趋势报告最近三个月PDF；AI市场数据分析预测；技术趋势研究报告下载"
+  constraints:
+    - must_include: ["人工智能", "发展趋势", "数据分析", "市场预测", "PDF"]
+    - intent_recognition:
+        - main_intent: "搜索技术报告"
+          sub_intents: ["时间范围限定", "文件格式要求", "内容类型指定"]
+        - time_constraint: "最近三个月"
+        - format_preference: "PDF"
+        - content_requirements: ["数据分析", "市场预测"]
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "人工智能发展趋势"
+    - "最近三个月"
+    - "PDF报告"
+    - "数据分析"
+    - "市场预测"
+    - "技术趋势"
+  
+  required_terms:
+    - "人工智能"
+    - "AI"
+    - "发展趋势"
+    - "报告"
+    - "数据分析"
+    - "市场预测"
+    - "PDF"
+  
+  prohibited_terms: []
+  
+  spelling_correction: false
+  synonym_expansion: true
+  coreference_resolution: false
+  ambiguity_resolution: true
+
+execution:
+  timeout: 30
+  retry_count: 2
+  skip: false
+  environment: "test"
+
+notes: |
+  测试多意图复杂查询的理解：
+  - 主意图：人工智能发展趋势报告
+  - 时间限制：最近三个月
+  - 格式要求：PDF格式
+  - 内容要求：数据分析和市场预测
+  - 验证系统能够识别多个意图并生成综合检索查询
+  确保所有关键要素都被正确理解和包含在重写结果中

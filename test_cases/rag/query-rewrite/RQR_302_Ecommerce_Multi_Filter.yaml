@@ -1,0 +1,65 @@
+# RAG查询重写测试用例 - 电商多条件筛选
+# ID: RQR_302
+# 类别: 高级功能测试 - 多条件购物对话
+# 优先级: high
+# 标签: [rewrite, ecommerce, multi-filter, shopping]
+
+metadata:
+  id: RQR_302
+  name: 电商多条件筛选 - 综合购物偏好
+  category: 高级功能
+  subcategory: 多条件购物对话
+  priority: high
+  tags: [rewrite, ecommerce, multi-filter, shopping]
+  description: 测试多轮电商对话中购物条件的综合理解和查询重写能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history:
+    - role: user
+      content: "我想买一台笔记本电脑"
+    - role: assistant
+      content: "您对品牌有偏好吗？比如联想、华为、苹果？"
+    - role: user
+      content: "想要苹果的，预算8000左右"
+    - role: assistant
+      content: "需要什么尺寸的？13寸还是15寸？"
+    - role: user
+      content: "13寸的比较便携"
+  current_query: "内存要16GB的"
+
+corpus_spec:
+  domain: "电商零售"
+  index_language: "zh"
+  context_data_file: "test_data/ecommerce_products.json"
+  gold_chunk_ids: ["product_macbook_air_001", "product_macbook_pro_002"]
+
+rewrite_spec:
+  expected_rewrite: "苹果笔记本电脑13寸8000元预算16GB内存；MacBook Air或Pro 13寸16GB内存8000元左右；苹果13寸笔记本16GB内存预算8000"
+  constraints:
+    - must_include: ["苹果", "笔记本电脑", "13寸", "8000元", "16GB内存"]
+    - filter_combination:
+        - brand: "苹果"
+        - product_type: "笔记本电脑"
+        - screen_size: "13寸"
+        - price_range: "8000元左右"
+        - memory: "16GB"
+    - exclusion_filters: ["15寸", "8GB内存", "超过8000元"]
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "苹果笔记本"
+    - "13寸"
+    - "16GB内存"
+    - "8000元"
+    - "MacBook"
+  
+  required_terms:
+    - "苹果"
+    - "13寸"
+    - "16GB"
+    - "8000"

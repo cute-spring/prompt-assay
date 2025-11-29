@@ -1,0 +1,82 @@
+# RAG查询重写测试用例 - 时间表达式
+# ID: RQR_102
+# 类别: 高级功能测试 - 时间表达式
+# 优先级: high
+# 标签: [rewrite, time, expression, news]
+
+metadata:
+  id: RQR_102
+  name: 时间表达式 - 新闻事件检索
+  category: 高级功能
+  subcategory: 时间表达式
+  priority: high
+  tags: [rewrite, time, expression, news]
+  description: 测试时间相关查询的处理能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history: []
+  current_query: "上周五的股市行情和今天早上的财经新闻"
+
+corpus_spec:
+  domain: "新闻资讯"
+  index_language: "zh"
+  context_data_file: "test_data/news_context.json"
+  gold_chunk_ids: ["news_stock_001", "news_finance_002", "news_market_003"]
+
+rewrite_spec:
+  expected_rewrite: "2024年12月27日股市行情和2024年12月30日上午财经新闻；上周五股票市场表现；今日早上金融资讯"
+  constraints:
+    - must_include: ["股市", "行情", "财经", "新闻", "上周五", "今天早上"]
+    - time_normalization:
+        - original: "上周五"
+          normalized: "2024-12-27"
+        - original: "今天早上"
+          normalized: "2024-12-30 上午"
+    - temporal_reasoning:
+        - relative_dates: true
+        - absolute_dates: true
+        - time_ranges: true
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "上周五"
+    - "股市行情"
+    - "今天早上"
+    - "财经新闻"
+    - "股票市场"
+    - "最新行情"
+  
+  required_terms:
+    - "上周五"
+    - "股市"
+    - "行情"
+    - "今天"
+    - "早上"
+    - "财经"
+    - "新闻"
+  
+  prohibited_terms: []
+  
+  spelling_correction: false
+  synonym_expansion: true
+  coreference_resolution: false
+  ambiguity_resolution: false
+
+execution:
+  timeout: 30
+  retry_count: 2
+  skip: false
+  environment: "test"
+
+notes: |
+  测试时间表达式处理：
+  - 相对时间："上周五"、"今天早上"
+  - 时间范围理解：能够正确解析相对时间表达式
+  - 多时间点查询：处理包含多个时间点的复杂查询
+  - 验证系统能够理解时间上下文并生成合适的检索查询
+  确保时间敏感信息的准确检索

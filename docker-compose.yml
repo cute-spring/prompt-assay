@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  llm-testing:
+    build: .
+    container_name: llm-testing-framework
+    working_dir: /app
+    volumes:
+      - ./test_reports:/app/test_reports
+      - ./data:/app/data
+    environment:
+      - PYTHONPATH=/app
+      - OLLAMA_HOST=http://host.docker.internal:11434
+    networks:
+      - llm-network
+    # 开发模式：挂载代码并启用热重载
+    # command: watchmedo auto-restart --directory=. --pattern="*.py" --recursive -- pytest tests/ -v
+
+  # Ollama服务（可选，如果需要容器内运行）
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama-service
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - llm-network
+    restart: unless-stopped
+
+networks:
+  llm-network:
+    driver: bridge
+
+volumes:
+  ollama_data:
+    driver: local

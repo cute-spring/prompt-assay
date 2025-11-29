@@ -1,0 +1,65 @@
+# RAG查询重写测试用例 - 复杂投资咨询
+# ID: RQR_305
+# 类别: 高级功能测试 - 投资咨询服务
+# 优先级: high
+# 标签: [rewrite, finance, investment, advisory]
+
+metadata:
+  id: RQR_305
+  name: 复杂投资咨询 - 综合风险评估
+  category: 高级功能
+  subcategory: 投资咨询服务
+  priority: high
+  tags: [rewrite, finance, investment, advisory]
+  description: 测试多轮投资咨询对话中风险偏好和投资目标的综合理解和查询重写能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history:
+    - role: user
+      content: "我想咨询投资理财产品"
+    - role: assistant
+      content: "您的风险承受能力如何？能接受本金损失吗？"
+    - role: user
+      content: "中等风险吧，能接受10%以内的本金损失"
+    - role: assistant
+      content: "投资期限多长？期望的年化收益率是多少？"
+    - role: user
+      content: "投资3-5年，期望年化6-8%的收益"
+  current_query: "有什么推荐的产品？"
+
+corpus_spec:
+  domain: "金融投资"
+  index_language: "zh"
+  context_data_file: "test_data/financial_products.json"
+  gold_chunk_ids: ["fund_balanced_001", "bond_fund_002", "mixed_investment_003"]
+
+rewrite_spec:
+  expected_rewrite: "中等风险投资理财产品能接受10%本金损失期限3-5年期望年化收益6-8%；平衡型基金债券混合投资产品推荐；中等风险承受能力3-5年投资期6-8%收益率产品"
+  constraints:
+    - must_include: ["中等风险", "10%本金损失", "3-5年", "年化6-8%", "投资产品"]
+    - investment_profile:
+        - risk_tolerance: "中等"
+        - max_loss: "10%本金"
+        - investment_horizon: "3-5年"
+        - expected_return: "年化6-8%"
+        - product_type: "理财产品"
+    - exclusion_filters: ["高风险", "保本", "短期", "低收益"]
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "中等风险"
+    - "10%本金"
+    - "3-5年"
+    - "年化6-8%"
+    - "平衡型"
+  
+  required_terms:
+    - "风险"
+    - "本金"
+    - "年化"
+    - "收益"

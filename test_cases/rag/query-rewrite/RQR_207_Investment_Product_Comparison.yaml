@@ -1,0 +1,65 @@
+# RAG查询重写测试用例 - 投资产品复杂比较
+# ID: RQR_207
+# 类别: 金融领域测试 - 投资产品
+# 优先级: high
+# 标签: [financial, investment, comparison, multi-criteria]
+
+metadata:
+  id: RQR_207
+  name: 投资产品复杂比较 - 多标准决策
+  category: financial_investment
+  priority: high
+  tags: [financial, investment, comparison, multi-criteria, complex]
+  description: 测试投资产品比较对话中多标准权衡、风险收益分析和产品特性的综合理解能力
+
+conversation:
+  history:
+    - role: user
+      content: "我想比较几种投资产品"
+    - role: assistant
+      content: "您关注哪些产品类型？基金、理财、还是保险产品？"
+    - role: user
+      content: "主要看基金和银行理财，希望风险不要太高"
+    - role: assistant
+      content: "期望的年化收益率是多少？投资期限多长？"
+    - role: user
+      content: "年化5-7%左右，投资1-3年，需要一定的流动性"
+    - role: assistant
+      content: "能承受的最大回撤是多少？之前投资过类似产品吗？"
+    - role: user
+      content: "最多能接受10%的亏损，买过货币基金和债券基金"
+    - role: assistant
+      content: "对投资金额有要求吗？起投门槛多少合适？"
+    - role: user
+      content: "准备投50万，希望起投门槛不要超过5万"
+  current_query: "有哪些产品可以推荐？"
+
+corpus_spec:
+  domain: "金融投资"
+  index_language: "zh"
+  context_data_file: "test_data/financial/investment_products.json"
+  gold_chunk_ids: ["fund_comparison_guide_001", "wealth_products_recommendation_002", "risk_adjusted_products_003", "liquidity_products_004"]
+
+rewrite_spec:
+  expected_rewrite: "投资产品比较基金银行理财风险不要太高年化收益率5-7%投资期限1-3年需要流动性最大回撤10%能接受亏损买过货币基金债券基金投资金额50万起投门槛不超过5万产品推荐；基金理财产品推荐中等风险5-7%收益1-3年期限流动性好10%回撤控制50万投资5万起投；投资产品选择标准风险控制收益要求流动性门槛"
+  constraints:
+    - must_include: ["推荐", "产品", "比较", "风险", "收益", "流动性"]
+    - must_exclude: ["保险", "股票", "期货"]
+    - multi_criteria: true
+    - financial_terms:
+        最大回撤: ["最大亏损", "下跌幅度", "maximum drawdown"]
+        起投门槛: ["最低投资额", "投资起点", "minimum investment"]
+
+retrieval_eval:
+  top_k: 5
+  metrics:
+    recall_at_k_min: 0.9
+    precision_at_k_min: 0.8
+    mrr_min: 0.85
+    ndcg_min: 0.88
+
+ragas_eval:
+  enabled: true
+  metrics:
+    context_relevance_min: 0.91
+    faithfulness_min: 0.87

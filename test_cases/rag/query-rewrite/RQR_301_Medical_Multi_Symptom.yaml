@@ -1,0 +1,63 @@
+# RAG查询重写测试用例 - 多症状医疗咨询
+# ID: RQR_301
+# 类别: 高级功能测试 - 多轮医疗对话
+# 优先级: high
+# 标签: [rewrite, medical, multi-turn, symptoms]
+
+metadata:
+  id: RQR_301
+  name: 多症状医疗咨询 - 综合症状理解
+  category: 高级功能
+  subcategory: 多轮医疗对话
+  priority: high
+  tags: [rewrite, medical, multi-turn, symptoms]
+  description: 测试多轮医疗对话中症状信息的综合理解和查询重写能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history:
+    - role: user
+      content: "我最近感觉头痛，特别是前额部位"
+    - role: assistant
+      content: "头痛持续多久了？有没有其他伴随症状？"
+    - role: user
+      content: "大概三天了，还有点恶心，但没有呕吐"
+    - role: assistant
+      content: "体温正常吗？有没有发烧的感觉？"
+    - role: user
+      content: "体温37.2度，稍微有点发热"
+  current_query: "眼睛也有点胀痛"
+
+corpus_spec:
+  domain: "医疗健康"
+  index_language: "zh"
+  context_data_file: "test_data/medical_symptoms.json"
+  gold_chunk_ids: ["symptom_headache_001", "symptom_fever_002", "symptom_eye_pain_003"]
+
+rewrite_spec:
+  expected_rewrite: "头痛前额部位持续三天伴随恶心体温37.2度发热眼睛胀痛；前额头痛恶心感低热眼睛胀痛症状组合；头痛发热眼睛不适综合症状"
+  constraints:
+    - must_include: ["头痛", "前额", "恶心", "发热", "眼睛胀痛", "体温37.2"]
+    - symptom_combination:
+        - primary_symptom: "头痛"
+          location: "前额"
+          duration: "三天"
+        - secondary_symptoms: ["恶心", "低热", "眼睛胀痛"]
+        - vital_signs: "体温37.2度"
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "头痛前额"
+    - "恶心发热"
+    - "眼睛胀痛"
+    - "体温37.2"
+    - "症状组合"
+  
+  required_terms:
+    - "头痛"
+    - "发热"
+    - "眼睛"

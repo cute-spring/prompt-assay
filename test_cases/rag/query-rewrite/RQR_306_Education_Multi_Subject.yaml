@@ -1,0 +1,65 @@
+# RAG查询重写测试用例 - 多科目学习规划
+# ID: RQR_306
+# 类别: 高级功能测试 - 多科目教育咨询
+# 优先级: high
+# 标签: [rewrite, education, multi-subject, learning]
+
+metadata:
+  id: RQR_306
+  name: 多科目学习规划 - 综合学习需求
+  category: 高级功能
+  subcategory: 多科目教育咨询
+  priority: high
+  tags: [rewrite, education, multi-subject, learning]
+  description: 测试多轮教育咨询对话中学习需求和目标的综合理解和查询重写能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history:
+    - role: user
+      content: "我想提高编程和数据分析能力"
+    - role: assistant
+      content: "您目前的编程水平如何？有具体的学习目标吗？"
+    - role: user
+      content: "Python基础，想学习数据分析和机器学习"
+    - role: assistant
+      content: "每天能投入多少时间学习？希望多久看到进步？"
+    - role: user
+      content: "每天2-3小时，希望3个月能掌握基础应用"
+  current_query: "推荐一些学习资源"
+
+corpus_spec:
+  domain: "教育培训"
+  index_language: "zh"
+  context_data_file: "test_data/education_courses.json"
+  gold_chunk_ids: ["course_python_data_analysis_001", "course_ml_basics_002", "learning_path_ds_003"]
+
+rewrite_spec:
+  expected_rewrite: "Python编程基础想学习数据分析和机器学习每天2-3小时学习时间3个月掌握基础应用学习资源推荐；数据分析机器学习Python学习路径入门到实践资源；Python数据分析机器学习3个月学习计划资源推荐"
+  constraints:
+    - must_include: ["Python基础", "数据分析", "机器学习", "每天2-3小时", "3个月", "学习资源"]
+    - learning_profile:
+        - current_level: "Python基础"
+        - learning_goals: ["数据分析", "机器学习"]
+        - time_commitment: "每天2-3小时"
+        - timeline: "3个月掌握基础"
+        - resource_type: "学习资源"
+    - exclusion_filters: ["高级", "理论研究", "长期课程"]
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "Python数据分析"
+    - "机器学习"
+    - "每天2-3小时"
+    - "3个月"
+    - "学习路径"
+  
+  required_terms:
+    - "Python"
+    - "数据分析"
+    - "机器学习"
+    - "学习资源"

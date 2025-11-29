@@ -1,0 +1,74 @@
+# RAG查询重写测试用例 - 查询扩展
+# ID: RQR_005
+# 类别: 基础功能测试 - 查询扩展
+# 优先级: high
+# 标签: [rewrite, query, expansion, customer_service]
+
+metadata:
+  id: RQR_005
+  name: 查询扩展 - 客服问题咨询
+  category: 基础功能
+  subcategory: 查询扩展
+  priority: high
+  tags: [rewrite, query, expansion, customer_service]
+  description: 测试短查询的语义扩展能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history: []
+  current_query: "密码忘了"
+
+corpus_spec:
+  domain: "客户服务"
+  index_language: "zh"
+  context_data_file: "test_data/customer_support_tickets.json"
+  gold_chunk_ids: ["support_ticket_001", "support_ticket_002", "support_knowledge_base_001"]
+
+rewrite_spec:
+  expected_rewrite: "忘记密码如何重置；密码找回流程；账户密码恢复方法"
+  constraints:
+    - must_include: ["密码", "忘记", "重置", "找回", "恢复"]
+    - query_expansion:
+        - "密码重置流程"
+        - "忘记密码解决方案"
+        - "账户密码恢复指南"
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "忘记密码"
+    - "密码重置"
+    - "找回密码"
+    - "密码恢复"
+    - "修改密码"
+  
+  required_terms:
+    - "密码"
+    - "忘记"
+    - "重置"
+    - "找回"
+    - "帮助"
+    - "怎么办"
+  
+  prohibited_terms: []
+  
+  spelling_correction: false
+  synonym_expansion: true
+  coreference_resolution: false
+  ambiguity_resolution: false
+
+execution:
+  timeout: 30
+  retry_count: 2
+  skip: false
+  environment: "test"
+
+notes: |
+  测试短查询的语义扩展能力：
+  - "密码忘了" → "忘记密码怎么办" (完整表达)
+  - 扩展到相关操作：重置、找回、恢复密码
+  - 包含帮助和解决方案相关术语
+  验证系统能够理解用户意图并进行合理的查询扩展

@@ -1,0 +1,65 @@
+# RAG查询重写测试用例 - 多目的地旅行规划
+# ID: RQR_304
+# 类别: 高级功能测试 - 多目的地旅行
+# 优先级: high
+# 标签: [rewrite, travel, multi-destination, planning]
+
+metadata:
+  id: RQR_304
+  name: 多目的地旅行规划 - 综合行程安排
+  category: 高级功能
+  subcategory: 多目的地旅行
+  priority: high
+  tags: [rewrite, travel, multi-destination, planning]
+  description: 测试多轮旅行规划对话中行程信息的综合理解和查询重写能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history:
+    - role: user
+      content: "我想规划一个7天的日本旅行"
+    - role: assistant
+      content: "好的，您想去哪些城市？东京、大阪、京都？"
+    - role: user
+      content: "东京3天，京都2天，大阪2天"
+    - role: assistant
+      content: "预算大概多少？对住宿有什么要求？"
+    - role: user
+      content: "总预算2万人民币，住宿要干净舒适的商务酒店"
+  current_query: "京都的景点推荐"
+
+corpus_spec:
+  domain: "旅行规划"
+  index_language: "zh"
+  context_data_file: "test_data/travel_destinations.json"
+  gold_chunk_ids: ["travel_kyoto_attractions_001", "travel_kyoto_culture_002", "travel_japan_itinerary_003"]
+
+rewrite_spec:
+  expected_rewrite: "日本7天旅行东京3天京都2天大阪2天预算2万元商务酒店京都景点推荐；京都旅游景点推荐传统文化古迹庭院寺庙；京都2天行程景点规划预算2万"
+  constraints:
+    - must_include: ["日本旅行", "京都", "景点推荐", "7天行程", "2万预算", "商务酒店"]
+    - travel_context:
+        - destination: "日本"
+        - duration: "7天"
+        - itinerary: ["东京3天", "京都2天", "大阪2天"]
+        - budget: "2万元"
+        - accommodation: "商务酒店"
+        - current_focus: "京都景点"
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "京都景点"
+    - "日本旅行"
+    - "7天行程"
+    - "2万预算"
+    - "商务酒店"
+  
+  required_terms:
+    - "京都"
+    - "景点"
+    - "日本"
+    - "预算"

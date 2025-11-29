@@ -1,0 +1,27 @@
+[
+  {
+    "id": "symptom_headache_001",
+    "source": "medical_encyclopedia",
+    "content": "头痛常见原因：紧张性头痛、偏头痛、感冒发热、高血压等。建议休息、补充水分，如持续严重请就医。"
+  },
+  {
+    "id": "symptom_fever_002",
+    "source": "medical_guide",
+    "content": "发热处理：体温超过38.5℃可服用退烧药，多喝水，物理降温。如持续高热或伴有其他症状应及时就医。"
+  },
+  {
+    "id": "symptom_cough_003",
+    "source": "health_advice",
+    "content": "咳嗽治疗：多喝温水，避免刺激性食物，可服用止咳药。如咳嗽持续超过一周或伴有胸痛应就诊。"
+  },
+  {
+    "id": "symptom_cold_004",
+    "source": "common_illness",
+    "content": "感冒症状：鼻塞、流涕、喉咙痛、咳嗽、轻微发热。建议休息、多喝水、服用感冒药。"
+  },
+  {
+    "id": "symptom_respiratory_005",
+    "source": "medical_reference",
+    "content": "上呼吸道感染：包括感冒、咽炎、扁桃体炎等。症状有咳嗽、喉咙痛、发热等，需对症治疗。"
+  }
+]

@@ -1,0 +1,77 @@
+# RAG查询重写测试用例 - 多语言混合
+# ID: RQR_101
+# 类别: 高级功能测试 - 多语言混合
+# 优先级: high
+# 标签: [rewrite, multilingual, mixed, technical]
+
+metadata:
+  id: RQR_101
+  name: 多语言混合 - 技术API文档查询
+  category: 高级功能
+  subcategory: 多语言混合
+  priority: high
+  tags: [rewrite, multilingual, mixed, technical]
+  description: 测试中英文混合查询的处理能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history: []
+  current_query: "如何使用Python的requests库发送POST request获取JSON数据"
+
+corpus_spec:
+  domain: "技术开发"
+  index_language: "zh"
+  context_data_file: "test_data/technical_documentation.json"
+  gold_chunk_ids: ["api_requests_001", "http_post_002", "json_data_003"]
+
+rewrite_spec:
+  expected_rewrite: "Python requests库发送POST请求获取JSON数据；HTTP POST方法使用；JSON数据接口调用"
+  constraints:
+    - must_include: ["Python", "requests", "POST", "JSON", "数据"]
+    - multilingual_handling:
+        - english_terms: ["POST", "request", "JSON"]
+          chinese_translations: ["POST请求", "请求", "JSON数据"]
+        - code_terms: ["requests", "POST", "JSON"]
+          descriptions: ["Python HTTP库", "HTTP方法", "数据格式"]
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "Python requests库"
+    - "POST请求"
+    - "发送POST"
+    - "获取JSON数据"
+    - "HTTP请求"
+  
+  required_terms:
+    - "Python"
+    - "requests"
+    - "POST"
+    - "发送"
+    - "JSON"
+    - "数据"
+    - "HTTP"
+  
+  prohibited_terms: []
+  
+  spelling_correction: false
+  synonym_expansion: true
+  coreference_resolution: false
+  ambiguity_resolution: false
+
+execution:
+  timeout: 30
+  retry_count: 2
+  skip: false
+  environment: "test"
+
+notes: |
+  测试中英文混合查询处理：
+  - 英文术语：Python, requests, POST, JSON
+  - 中文上下文：使用、发送、获取、数据
+  - 验证系统能够正确处理混合语言查询
+  - 保持技术术语的准确性，同时适应中文表达习惯
+  确保技术文档检索的准确性和完整性

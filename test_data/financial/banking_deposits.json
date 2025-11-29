@@ -1,0 +1,57 @@
+[
+  {
+    "id": "deposit_term_rates_001",
+    "content": "定期存款利率表：3个月期年化利率1.35%，6个月期年化利率1.55%，1年期年化利率1.75%，2年期年化利率2.05%，3年期年化利率2.45%，5年期年化利率2.50%。利率随央行政策调整，具体以办理时银行公示为准。",
+    "metadata": {
+      "document_type": "rate_schedule",
+      "product_category": "term_deposit",
+      "effective_date": "2024-01-01",
+      "currency": "CNY",
+      "regulatory_compliance": true
+    }
+  },
+  {
+    "id": "deposit_products_002",
+    "content": "存款产品介绍：活期存款年化利率0.3%，随时存取；定期存款利率根据期限不同1.35%-2.50%；大额存单20万元起存，利率较同期限定期上浮40-50bp；结构性存款保本浮动收益，预期收益率2.5%-4.5%。",
+    "metadata": {
+      "document_type": "product_description",
+      "product_category": "deposit_products",
+      "min_amount": 0,
+      "currency": "CNY",
+      "risk_level": "R1"
+    }
+  },
+  {
+    "id": "rate_schedule_003",
+    "content": "最新利率执行标准：自2024年1月1日起，我行执行以下存款利率：活期0.3%，定期3个月1.35%、6个月1.55%、1年1.75%、2年2.05%、3年2.45%、5年2.50%。大额存单在基准利率基础上上浮。",
+    "metadata": {
+      "document_type": "official_rate",
+      "product_category": "all_deposits",
+      "effective_date": "2024-01-01",
+      "issuer": "商业银行",
+      "regulation": "央行指导"
+    }
+  },
+  {
+    "id": "deposit_features_004",
+    "content": "存款产品特点：安全性高，受存款保险保障（最高50万元）；流动性差异，活期随时可取，定期提前支取按活期计息；收益稳定，利率明确公示；起存金额低，活期1元起，定期50元起。",
+    "metadata": {
+      "document_type": "feature_description",
+      "product_category": "deposit_features",
+      "insurance_coverage": 500000,
+      "min_amount": 1,
+      "liquidity": "variable"
+    }
+  },
+  {
+    "id": "special_deposit_005",
+    "content": "特色存款产品：薪金宝账户余额自动转入货币基金，预期年化2.8%；养老专属存款3年期利率2.8%，55岁以上客户专享；学生成长存款零花钱管理，培养理财习惯。",
+    "metadata": {
+      "document_type": "special_products",
+      "product_category": "special_deposits",
+      "target_audience": "specific_groups",
+      "expected_yield": "2.8-3.5%",
+      "features": "automation,dedicated"
+    }
+  }
+]

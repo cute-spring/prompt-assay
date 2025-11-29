@@ -1,0 +1,27 @@
+[
+  {
+    "id": "report_ai_trends_001",
+    "source": "tech_reports",
+    "content": "2024年人工智能发展趋势报告：深度学习模型参数量持续增长，多模态AI成为主流，边缘AI部署加速。主要趋势包括生成式AI商业化、AI伦理治理框架完善、AI与量子计算融合。"
+  },
+  {
+    "id": "analysis_market_002",
+    "source": "market_analysis",
+    "content": "人工智能市场数据分析：全球AI市场规模预计2025年达到2000亿美元，年增长率25%。主要应用领域包括医疗健康、金融服务、智能制造和自动驾驶。中国市场增速领先，占全球份额30%。"
+  },
+  {
+    "id": "prediction_tech_003",
+    "source": "tech_predictions",
+    "content": "技术趋势预测报告：未来三年AI技术发展重点将转向可解释AI、联邦学习、神经符号AI。硬件方面，AI专用芯片需求增长300%，量子AI计算进入实验阶段。开源AI框架竞争加剧。"
+  },
+  {
+    "id": "research_paper_004",
+    "source": "academic_research",
+    "content": "人工智能学术研究论文：Transformer架构的改进变体不断涌现，注意力机制计算效率提升50%。新研究方向包括神经渲染、AI生成内容检测、小样本学习理论突破。"
+  },
+  {
+    "id": "industry_report_005",
+    "source": "industry_analysis",
+    "content": "AI行业应用报告：企业AI采用率从35%提升至60%，主要障碍包括数据质量、人才短缺和ROI不确定性。成功案例显示AI项目平均投资回报期18个月，生产效率提升40%。"
+  }
+]

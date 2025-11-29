@@ -1,0 +1,82 @@
+# RAG查询重写测试用例 - 否定语义
+# ID: RQR_103
+# 类别: 高级功能测试 - 否定语义
+# 优先级: high
+# 标签: [rewrite, negation, semantic, ecommerce]
+
+metadata:
+  id: RQR_103
+  name: 否定语义 - 电商排除搜索
+  category: 高级功能
+  subcategory: 否定语义
+  priority: high
+  tags: [rewrite, negation, semantic, ecommerce]
+  description: 测试否定查询的处理能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history: []
+  current_query: "找苹果手机但不是iPhone 12而且要256GB的不要红色"
+
+corpus_spec:
+  domain: "电商零售"
+  index_language: "zh"
+  context_data_file: "test_data/ecommerce_products.json"
+  gold_chunk_ids: ["product_iphone_13_001", "product_iphone_14_002"]
+
+rewrite_spec:
+  expected_rewrite: "苹果手机iPhone 13或iPhone 14 256GB存储黑色白色蓝色；排除iPhone 12和红色版本"
+  constraints:
+    - must_include: ["苹果手机", "iPhone", "256GB"]
+    - must_exclude: ["iPhone 12", "红色"]
+    - negation_handling:
+        - negative_terms: ["不是", "不要"]
+          positive_interpretation: "排除"
+        - exclusion_criteria:
+            - model: "iPhone 12"
+            - color: "红色"
+        - inclusion_preferences:
+            - storage: "256GB"
+            - colors: ["黑色", "白色", "蓝色"]
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "苹果手机"
+    - "iPhone"
+    - "256GB"
+    - "排除iPhone 12"
+    - "不要红色"
+    - "黑色|白色|蓝色"
+  
+  required_terms:
+    - "苹果"
+    - "手机"
+    - "iPhone"
+    - "256GB"
+  
+  prohibited_terms:
+    - "iPhone 12"
+    - "红色"
+  
+  spelling_correction: false
+  synonym_expansion: true
+  coreference_resolution: false
+  ambiguity_resolution: true
+
+execution:
+  timeout: 30
+  retry_count: 2
+  skip: false
+  environment: "test"
+
+notes: |
+  测试否定语义处理：
+  - 排除条件："但不是iPhone 12"、"不要红色"
+  - 多重要求：品牌、型号、容量、颜色
+  - 否定表达识别：能够正确解析排除条件
+  - 验证系统能够处理复杂的产品筛选查询
+  确保电商搜索的精确性和排除功能的正确性

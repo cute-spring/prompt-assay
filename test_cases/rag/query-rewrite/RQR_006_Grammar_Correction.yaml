@@ -1,0 +1,77 @@
+# RAG查询重写测试用例 - 语法修正
+# ID: RQR_006
+# 类别: 基础功能测试 - 语法修正
+# 优先级: high
+# 标签: [rewrite, grammar, correction, education]
+
+metadata:
+  id: RQR_006
+  name: 语法修正 - 学习资源查询
+  category: 基础功能
+  subcategory: 语法修正
+  priority: high
+  tags: [rewrite, grammar, correction, education]
+  description: 测试口语化查询的语法修正能力
+  created_date: "2024-12-29"
+  last_modified: "2024-12-29"
+
+conversation:
+  history: []
+  current_query: "我想要学习python编程的课程资料有推荐的吗"
+
+corpus_spec:
+  domain: "教育培训"
+  index_language: "zh"
+  context_data_file: "test_data/education_courses.json"
+  gold_chunk_ids: ["course_python_001", "tutorial_programming_002", "resource_learning_003"]
+
+rewrite_spec:
+  expected_rewrite: "Python编程课程推荐；Python学习资料下载；编程教程资源"
+  constraints:
+    - must_include: ["Python", "编程", "课程", "资料", "教程"]
+    - grammar_corrections:
+        - original: "我想要学习python编程的课程资料有推荐的吗"
+          corrected: "推荐Python编程课程和学习资料"
+        - original: "课程资料有推荐的吗"
+          corrected: "推荐的课程资料"
+
+retrieval_eval:
+  top_k: 5
+
+validation:
+  expected_patterns:
+    - "Python编程课程"
+    - "Python学习资料"
+    - "编程教程推荐"
+    - "学习资源"
+  
+  required_terms:
+    - "Python"
+    - "编程"
+    - "课程"
+    - "学习"
+    - "资料"
+    - "推荐"
+  
+  prohibited_terms:
+    - "我想要"
+    - "有推荐的吗"
+    - "的吗"
+  
+  spelling_correction: false
+  synonym_expansion: false
+  coreference_resolution: false
+  ambiguity_resolution: false
+
+execution:
+  timeout: 30
+  retry_count: 2
+  skip: false
+  environment: "test"
+
+notes: |
+  测试口语化查询的语法修正：
+  - 移除口语化填充词："我想要"、"有推荐的吗"
+  - 修正语法结构，使其更适合检索
+  - 保持核心查询意图：Python编程学习资料
+  验证系统能够正确处理口语化表达并生成有效的检索查询

@@ -1,0 +1,71 @@
+# RAG查询重写测试用例 - 指代消解
+# ID: RQR_002
+# 类别: 基础功能测试 - 指代消解
+# 优先级: high
+# 标签: [rewrite, coreference, financial, banking]
+
+metadata:
+  id: RQR_002
+  name: 指代消解 - 理财产品
+  category: coreference
+  priority: high
+  tags: [rewrite, coreference, financial, investment]
+  description: 测试多轮对话中的指代消解能力
+
+conversation:
+  history:
+    - role: user
+      content: "我想了解理财产品"
+    - role: assistant  
+      content: "我们有多款理财产品，包括稳健型、平衡型和进取型，您对哪种感兴趣？"
+    - role: user
+      content: "稳健型的"
+    - role: assistant
+      content: "稳健型理财产品年化收益3-5%，风险等级R2，最低投资5万元"
+  current_query: "它的起投金额是多少？"
+
+corpus_spec:
+  domain: "金融理财"
+  index_language: "zh"
+  context_data_file: "test_data/financial/investment_products.json"
+  gold_chunk_ids: ["investment_robust_001", "investment_balanced_002", "investment_aggressive_003"]
+
+rewrite_spec:
+  expected_rewrite: "稳健型理财产品起投金额；最低投资门槛；R2风险等级产品购买要求"
+  constraints:
+    - must_include: ["稳健型", "起投", "金额", "理财产品"]
+    - must_exclude: ["平衡型", "进取型"]
+    - context_aware: true
+    - coreference_resolution: true
+
+retrieval_eval:
+  top_k: 5
+  metrics:
+    recall_at_k_min: 0.85
+    precision_at_k_min: 0.7
+    mrr_min: 0.75
+    ndcg_min: 0.8
+    specificity_score_min: 0.9
+
+ragas_eval:
+  enabled: true
+  metrics:
+    context_relevance_min: 0.85
+    answer_relevance_min: 0.85
+    faithfulness_min: 0.9
+
+financial_specific:
+  regulatory_compliance: true
+  risk_disclosure: true
+  appropriateness_check: true
+  suitability_assessment: true
+
+performance:
+  max_response_time_ms: 1500
+  max_retrieval_time_ms: 800
+
+environment:
+  target_model: "mock-llm"
+  embedding_model: "text-embedding-ada-002"
+  vector_db_backend: "chroma"
+  test_env: "development"

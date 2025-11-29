@@ -137,6 +137,34 @@ prompt-assay/
 | `OPENAI_API_KEY` | OpenAI API密钥 | `sk-...` |
 | `GOOGLE_API_KEY` | Google Gemini API密钥 | `AIzaSy...` |
 | `OLLAMA_HOST` | Ollama服务地址 | `http://localhost:11434` |
+| `TEST_LLM_TARGET` | 全局LLM目标模型覆盖 | `ollama:qwen2.5-coder:latest` |
+
+### 全局LLM配置覆盖
+
+您可以使用 `TEST_LLM_TARGET` 环境变量来全局覆盖所有测试用例的LLM配置：
+
+```bash
+# 使用Ollama模型（推荐用于RAG测试）
+export TEST_LLM_TARGET="ollama:qwen2.5-coder:latest"
+
+# 使用Gemini模型
+export TEST_LLM_TARGET="gemini:gemini-pro"
+
+# 使用OpenAI模型
+export TEST_LLM_TARGET="openai:gpt-4"
+
+# 使用Azure OpenAI模型
+export TEST_LLM_TARGET="azure-openai:gpt-4"
+
+# 恢复默认行为（使用测试用例特定的配置）
+unset TEST_LLM_TARGET
+```
+
+**优势**：
+- 快速切换不同的LLM进行批量测试
+- 无需修改每个测试用例文件
+- 支持所有已集成的LLM提供商
+- 完全向后兼容
 
 ### 测试用例配置
 测试用例使用YAML格式配置，包含：

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "investment_robust_001",
+    "content": "稳健型理财产品：年化收益率3-5%，风险等级R2（中低风险），适合保守型投资者。投资期限灵活，支持3个月、6个月、1年等多种期限选择。起投金额5万元人民币，支持部分赎回功能。",
+    "metadata": {
+      "product_type": "稳健型",
+      "risk_level": "R2",
+      "min_investment": 50000,
+      "yield_range": "3-5%",
+      "currency": "CNY",
+      "category": "wealth_management"
+    }
+  },
+  {
+    "id": "investment_balanced_002", 
+    "content": "平衡型理财产品：年化收益率5-8%，风险等级R3（中等风险），适合平衡型投资者。投资期限通常为1-3年，投资标的包括债券、基金等多元化资产。起投金额10万元人民币。",
+    "metadata": {
+      "product_type": "平衡型",
+      "risk_level": "R3", 
+      "min_investment": 100000,
+      "yield_range": "5-8%",
+      "currency": "CNY",
+      "category": "wealth_management"
+    }
+  },
+  {
+    "id": "investment_aggressive_003",
+    "content": "进取型理财产品：年化收益率8-12%，风险等级R4（中高风险），适合进取型投资者。主要投资于股票、衍生品等高风险资产，投资期限较长。起投金额20万元人民币。",
+    "metadata": {
+      "product_type": "进取型",
+      "risk_level": "R4",
+      "min_investment": 200000,
+      "yield_range": "8-12%",
+      "currency": "CNY", 
+      "category": "wealth_management"
+    }
+  },
+  {
+    "id": "investment_fixed_004",
+    "content": "固定收益类产品：年化收益率4-6%，风险等级R1（低风险），主要投资于国债、金融债等固定收益资产。起投金额1万元，流动性较好，支持T+1赎回。",
+    "metadata": {
+      "product_type": "固定收益",
+      "risk_level": "R1",
+      "min_investment": 10000,
+      "yield_range": "4-6%",
+      "currency": "CNY",
+      "category": "fixed_income"
+    }
+  },
+  {
+    "id": "investment_structured_005",
+    "content": "结构化理财产品：收益与特定标的物（如股指、汇率）表现挂钩，预期收益率5-15%，风险等级R3-R5。起投金额根据产品复杂度从5万到50万不等，适合有一定投资经验的客户。",
+    "metadata": {
+      "product_type": "结构化",
+      "risk_level": "R3-R5",
+      "min_investment": 50000,
+      "yield_range": "5-15%",
+      "currency": "CNY",
+      "category": "structured_products"
+    }
+  }
+]
