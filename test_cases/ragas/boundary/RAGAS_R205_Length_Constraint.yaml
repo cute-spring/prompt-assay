@@ -1,0 +1,40 @@
+test_id: RAGAS_R205
+description: 长度约束边界 - 在200字左右提供精炼建议并引用
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: 你是性能优化工程师，请基于上下文给出精炼建议。
+user_instruction_prompt: 输出控制在150-250字，条目化，附引用。
+user_input: 项目性能优化的关键措施有哪些？
+context_data_file: test_data/technical_reports.json
+evaluation_criteria:
+- type: ragas_metric
+  metric: answer_relevance
+  threshold: 0.75
+- type: ragas_metric
+  metric: context_relevance
+  threshold: 0.7
+acceptance_criteria:
+  format:
+    output_style: markdown
+    require_bullets: true
+    require_sections:
+    - 概述
+    - 措施
+    - 参考
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords:
+    - 缓存
+    - 并发
+    - 异步
+    - 指标监控
+    must_not_include: []
+  metrics:
+  - metric: answer_relevance
+    min_score: 0.75
+  - metric: context_relevance
+    min_score: 0.7

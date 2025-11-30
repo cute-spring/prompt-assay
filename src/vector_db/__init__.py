@@ -103,14 +103,22 @@ class VectorDBFactory:
         if backend_type in cls._clients:
             return cls._clients[backend_type]
         
-        if backend_type == 'chroma':
-            from .chroma_client import ChromaClient
-            client = ChromaClient()
-        elif backend_type == 'gcp':
-            from .gcp_client import GCPVectorClient
-            client = GCPVectorClient()
-        else:
-            raise ValueError(f"Unsupported vector database backend: {backend_type}")
+        try:
+            if backend_type == 'chroma':
+                from .chroma_client import ChromaClient
+                client = ChromaClient()
+            elif backend_type == 'gcp':
+                from .gcp_client import GCPVectorClient
+                client = GCPVectorClient()
+            elif backend_type == 'mock':
+                from .mock_text_client import MockTextVectorClient
+                client = MockTextVectorClient()
+            else:
+                raise ValueError(f"Unsupported vector database backend: {backend_type}")
+        except Exception as e:
+            logger.warning(f"Failed to initialize backend '{backend_type}': {e}. Falling back to 'mock'.")
+            from .mock_text_client import MockTextVectorClient
+            client = MockTextVectorClient()
         
         cls._clients[backend_type] = client
         return client
@@ -118,7 +126,7 @@ class VectorDBFactory:
     @classmethod
     def get_available_backends(cls) -> List[str]:
         """获取可用的后端列表"""
-        return ['chroma', 'gcp']
+        return ['chroma', 'gcp', 'mock']
 
 
 # 全局客户端实例

@@ -1,0 +1,54 @@
+[
+  {
+    "id": "investment_funds_001",
+    "content": "投资基金产品：货币基金年化收益2%-3%，风险极低；债券基金年化收益3%-6%，风险较低；混合基金年化收益5%-12%，风险中等；股票基金年化收益8%-20%，风险较高。起投金额通常100元起。",
+    "metadata": {
+      "document_type": "product_overview",
+      "product_category": "investment_funds",
+      "return_range": "2%-20%",
+      "risk_level": "very_low_to_high",
+      "min_investment": 100,
+      "currency": "CNY",
+      "liquidity": "high"
+    }
+  },
+  {
+    "id": "structured_products_002",
+    "content": "结构性理财产品：保本型结构性存款预期收益3%-5%，部分保本型预期收益4%-8%，非保本型预期收益6%-15%。投资期限3个月至3年，起投金额5万元。收益与利率、汇率、股指等标的物表现挂钩。",
+    "metadata": {
+      "document_type": "product_description",
+      "product_category": "structured_products",
+      "capital_protection": "varies",
+      "expected_return": "3%-15%",
+      "investment_period": "3个月-3年",
+      "min_investment": 50000,
+      "underlying_assets": "rates,fx,indices"
+    }
+  },
+  {
+    "id": "private_equity_003",
+    "content": "私募股权投资：投资于未上市企业股权，预期年化收益15%-30%，投资期限5-10年。起投金额通常100万元，适合高净值客户。投资策略包括成长投资、并购投资、风险投资等。",
+    "metadata": {
+      "document_type": "alternative_investment",
+      "product_category": "private_equity",
+      "expected_return": "15%-30%",
+      "investment_horizon": "5-10年",
+      "min_investment": 1000000,
+      "target_audience": "high_net_worth",
+      "liquidity": "low"
+    }
+  },
+  {
+    "id": "reits_004",
+    "content": "房地产投资信托(REITs)：投资于商业地产、基础设施等不动产，预期年化收益6%-12%，分红率通常4%-8%。起投金额1000元，在证券交易所上市交易，流动性较好。",
+    "metadata": {
+      "document_type": "real_estate_investment",
+      "product_category": "reits",
+      "expected_return": "6%-12%",
+      "dividend_yield": "4%-8%",
+      "min_investment": 1000,
+      "exchange_traded": true,
+      "liquidity": "medium"
+    }
+  }
+]

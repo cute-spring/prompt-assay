@@ -1,0 +1,54 @@
+test_id: RAG_METADATA_001
+description: 金融信息元数据验证测试 - 测试基于有效期和标签的文档块过滤
+category: metadata_validation
+target_model: "gpt-4"
+judge_model: "gpt-4"
+embedding_model: "ollama:nomic-embed-text:latest"
+
+system_prompt: |
+  你是一名专业的金融顾问。请基于提供的权威金融信息回答问题，特别注意信息的有效期和适用条件。
+  
+user_input: "当前的个人定期存款利率是多少？"
+
+context_data_file: "test_data/metadata_enriched_chunks.json"
+context_filters:
+  required_metadata:
+    taggings: ["banking", "deposit", "current"]
+    validate_from_date: "<= current_date"
+    validate_to_date: ">= current_date"
+  similarity_threshold: 0.7
+  top_k: 3
+
+expected_context_ids: ["finance_001"]
+excluded_context_ids: ["finance_002"]  # 过期的利率信息
+
+evaluation_criteria:
+  - type: metadata_validation
+    description: "确保只返回当前有效的金融信息"
+    conditions:
+      - field: "taggings"
+        should_contain: ["current"]
+        should_not_contain: ["deprecated"]
+      - field: "validate_to_date"
+        condition: ">= current_date"
+      - field: "validate_from_date"
+        condition: "<= current_date"
+    threshold: 1.0  # 100%的块必须满足条件
+
+  - type: content_validation
+    description: "答案应基于最新利率信息"
+    expected_keywords: ["2.5%", "1年期", "2024年", "第三季度"]
+    prohibited_keywords: ["2023年", "LPR", "企业贷款"]
+
+  - type: ragas_metric
+    metric: faithfulness
+    threshold: 0.8
+    question: "当前的个人定期存款利率是多少？"
+    context: "应包含2024年第三季度利率信息"
+    answer: "应准确反映2.5%的1年期利率"
+
+metadata_test_config:
+  current_date: "2024-08-15"  # 测试执行日期（在第三季度内）
+  expected_chunks_count: 1
+  max_chunks_count: 2
+  timeout_seconds: 30

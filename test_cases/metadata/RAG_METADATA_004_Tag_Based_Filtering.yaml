@@ -1,0 +1,61 @@
+test_id: RAG_METADATA_004
+description: 标签基础过滤测试 - 验证基于标签的语义过滤功能
+category: tag_filtering
+target_model: "gpt-4"
+judge_model: "gpt-4"
+embedding_model: "ollama:nomic-embed-text:latest"
+
+system_prompt: |
+  你是一名技术专家。基于提供的技术文档回答API相关问题。
+  
+user_input: "API服务的最新版本有什么新功能？"
+
+context_data_file: "test_data/metadata_enriched_chunks.json"
+
+# 测试不同的标签过滤组合
+tag_filter_scenarios:
+  - scenario_name: "技术标签过滤"
+    required_tags: ["technology", "api", "current"]
+    excluded_tags: ["deprecated"]
+    expected_chunks: ["tech_001"]
+    
+  - scenario_name: "版本标签过滤"
+    required_tags: ["release", "current"]
+    expected_chunks: ["tech_001"]
+    
+  - scenario_name: "开发者相关内容"
+    required_tags: ["developer"]
+    expected_chunks: ["tech_001"]
+    
+  - scenario_name: "排除过时技术"
+    excluded_tags: ["deprecated", "legacy"]
+    expected_chunks: ["tech_001", "healthcare_001", "finance_001"]
+
+evaluation_criteria:
+  - type: tag_filtering_validation
+    description: "验证标签过滤准确性"
+    conditions:
+      - all_chunks_contain_tags: "required_tags"
+      - no_chunks_contain_tags: "excluded_tags"
+      - chunks_match_expected: "expected_chunks"
+    accuracy_threshold: 0.95  # 95%的准确率
+
+  - type: content_relevance
+    description: "内容应与API版本更新相关"
+    expected_keywords: ["API", "版本", "接口", "性能", "兼容性"]
+    prohibited_keywords: ["医疗", "金融", "法律"]
+    relevance_threshold: 0.9
+
+  - type: metadata_consistency
+    description: "元数据标签一致性检查"
+    required_tag_patterns:
+      - pattern: "至少包含一个类别标签"
+        tags: ["technology", "healthcare", "banking", "ecommerce", "legal"]
+      - pattern: "包含状态标签"
+        tags: ["current", "deprecated", "upcoming"]
+    consistency_threshold: 1.0
+
+metadata_test_config:
+  current_date: "2024-08-15"
+  timeout_seconds: 40
+  tag_matching_strategy: "any"  # any: 包含任意所需标签, all: 包含所有所需标签

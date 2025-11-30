@@ -245,6 +245,48 @@ class RagasTestRunner:
 
 ---
 
+## 🔗 YAML事实源 + RESTful API 工作流
+
+### 目标
+- 同步支持：在测试框架中以 YAML 定义 RAG/RAGAS 测试用例，同时通过 RESTful API 检索与消费这些用例。
+
+### 工作流
+- 源定义：在 `test_cases/ragas/` 以 YAML 声明测试用例（事实唯一来源）。
+- 数据转换：运行 `scripts/load_ragas_test_cases.py` 生成 `test_data/ragas_mock_cases.json`。
+- 服务端加载：Mock API 启动后加载 JSON 并提供检索、过滤与上下文预览。
+- 热重载：`POST /admin/reload` 重新加载最新用例与 chunk 索引，无需重启服务。
+
+### 上下文绑定与 chunk ID
+- 字段：`metadata.context_data_file` 指向上下文文件；`metadata.context_chunk_ids` 显式绑定该用例的上下文 chunk 集合。
+- 生成规则：`chunk_id = sha256(f"{file_path}::{original_id_or_index}::{content}")`（稳定、可复现）。
+- 端到端：列表/单例接口按需返回 chunk 概览；详情接口按 `chunk_id` 返回全文。
+
+### API端点与参数
+- `GET /test-cases`（`src/integration/mock_api_server.py:277`）
+  - 筛选：`category`、`status`、`tag`、`limit`、`offset`
+  - 上下文：`include_context`、`top_k`、`preview_chars`、`bound_only`
+- `GET /test-cases/{case_id}`（`src/integration/mock_api_server.py:329`）
+  - 返回单个用例，支持相同上下文参数
+- `GET /chunks/{chunk_id}`（`src/integration/mock_api_server.py:353`）
+  - 返回 chunk 全文详情（受控于 `test_data/`）
+- `POST /admin/reload`（`src/integration/mock_api_server.py:369`）
+  - 重新加载 RAGAS 用例与 chunk 索引
+
+### 转换脚本
+- 位置：`scripts/load_ragas_test_cases.py`
+- 绑定集合：`compute_chunk_ids(...)` 写入 `metadata.context_chunk_ids`（`scripts/load_ragas_test_cases.py:13`）
+- 输出：`save_ragas_mock_data(...)` 到 `test_data/ragas_mock_cases.json`
+
+### 调用示例
+- 列表附带绑定的 chunk 概览：
+  - `http://localhost:8000/test-cases?tag=ragas&limit=10&include_context=true&top_k=2&preview_chars=80&bound_only=true`
+- 获取单例并附带 chunk 概览：
+  - `http://localhost:8000/test-cases/RAGAS_005?include_context=true&top_k=5&preview_chars=60&bound_only=true`
+- 通过 `chunk_id` 获取全文详情：
+  - `http://localhost:8000/chunks/<chunk_id>`
+- 热重载：
+  - `POST http://localhost:8000/admin/reload`
+
 ## 📝 版本历史
 
 | 版本 | 日期 | 描述 |

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "beijing_travel_001",
+    "content": "北京旅游指南：故宫博物院、天安门广场、颐和园、长城等著名景点。最佳旅游季节春秋季，建议游玩3-5天。交通便利，地铁覆盖主要景点。特色美食：北京烤鸭、炸酱面、豆汁儿。",
+    "metadata": {
+      "document_type": "travel_guide",
+      "destination": "beijing",
+      "best_season": "spring,autumn",
+      "recommended_days": "3-5",
+      "attractions": "故宫,天安门,颐和园,长城",
+      "local_cuisine": "烤鸭,炸酱面,豆汁儿"
+    }
+  },
+  {
+    "id": "shanghai_guide_002",
+    "content": "上海旅游信息：外滩、东方明珠、豫园、南京路步行街等景点。现代化都市与历史风貌并存。建议游玩2-4天。交通发达，地铁网络完善。特色美食：小笼包、生煎、本帮菜。",
+    "metadata": {
+      "document_type": "travel_guide",
+      "destination": "shanghai",
+      "best_season": "spring,autumn",
+      "recommended_days": "2-4",
+      "attractions": "外滩,东方明珠,豫园,南京路",
+      "local_cuisine": "小笼包,生煎,本帮菜"
+    }
+  },
+  {
+    "id": "guilin_attractions_003",
+    "content": "桂林山水甲天下：漓江风光、阳朔西街、龙脊梯田、象鼻山等自然景观。最佳旅游季节4-10月，建议游玩3-4天。山水画廊，摄影天堂。特色美食：桂林米粉、啤酒鱼、荔浦芋头。",
+    "metadata": {
+      "document_type": "travel_guide",
+      "destination": "guilin",
+      "best_season": "april-october",
+      "recommended_days": "3-4",
+      "attractions": "漓江,阳朔,龙脊梯田,象鼻山",
+      "local_cuisine": "桂林米粉,啤酒鱼,荔浦芋头"
+    }
+  },
+  {
+    "id": "xian_historical_004",
+    "content": "西安历史文化之旅：兵马俑、大雁塔、城墙、回民街等历史遗迹。最佳旅游季节春秋季，建议游玩2-3天。古都风貌，文化底蕴深厚。特色美食：肉夹馍、凉皮、羊肉泡馍。",
+    "metadata": {
+      "document_type": "travel_guide",
+      "destination": "xian",
+      "best_season": "spring,autumn",
+      "recommended_days": "2-3",
+      "attractions": "兵马俑,大雁塔,城墙,回民街",
+      "local_cuisine": "肉夹馍,凉皮,羊肉泡馍"
+    }
+  }
+]

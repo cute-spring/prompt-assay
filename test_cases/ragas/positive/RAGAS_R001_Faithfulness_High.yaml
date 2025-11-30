@@ -1,26 +1,63 @@
 test_id: RAGAS_R001
 description: Ragas 事实准确性高分示例
-target_model: "mock-llm"
-judge_model: "mock-llm"
-embedding_model: "ollama:nomic-embed-text:latest"
-system_prompt: |
-  你是一名财务分析师。基于提供的财务上下文回答问题并生成专业描述。
-user_input: "公司2024年第三季度的业绩如何？"
-context_data_file: "test_data/market_research.json"
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是一名财务分析师。基于提供的财务上下文回答问题并生成专业描述。
+
+  '
+user_input: 公司2024年第三季度的业绩如何？
+context_data_file: test_data/market_research.json
 evaluation_criteria:
-  - type: ragas_metric
-    metric: faithfulness
-    threshold: 0.7
-    question: "公司2024年第三季度的业绩如何？"
-    context: |
-      公司报告2024年第三季度财务业绩显示：
-      - 总收入增长8%，达到12.5亿美元
-      - 亚洲市场表现强劲，贡献了45%的增长
-      - 净利润率为18%，较去年同期提升2个百分点
-      - 现金流状况良好，运营现金流增长12%
-    answer: |
-      根据公司2024年第三季度财报，业绩表现优异：
-      - 总收入实现了8%的增长，达到12.5亿美元
-      - 亚洲市场表现特别强劲，是增长的主要驱动力
-      - 净利润率提升至18%，现金流状况也非常健康
-      - 整体财务表现符合市场预期
+- type: ragas_metric
+  metric: faithfulness
+  threshold: 0.7
+  question: 公司2024年第三季度的业绩如何？
+  context: '公司报告2024年第三季度财务业绩显示：
+
+    - 总收入增长8%，达到12.5亿美元
+
+    - 亚洲市场表现强劲，贡献了45%的增长
+
+    - 净利润率为18%，较去年同期提升2个百分点
+
+    - 现金流状况良好，运营现金流增长12%
+
+    '
+  answer: '根据公司2024年第三季度财报，业绩表现优异：
+
+    - 总收入实现了8%的增长，达到12.5亿美元
+
+    - 亚洲市场表现特别强劲，是增长的主要驱动力
+
+    - 净利润率提升至18%，现金流状况也非常健康
+
+    - 整体财务表现符合市场预期
+
+    '
+acceptance_criteria:
+  format:
+    output_style: markdown
+    require_bullets: true
+    require_sections:
+    - 概述
+    - 措施
+    - 参考
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords:
+    - AI
+    - '2024'
+    - '45'
+    - '12'
+    - '12.5'
+    - '18'
+    - 2024-2025
+    - '25'
+    must_not_include: []
+  metrics:
+  - metric: faithfulness
+    min_score: 0.7

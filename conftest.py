@@ -1,7 +1,8 @@
 import pytest
 import os
 
-from src.framework.utils import MockLLMClient, TestUtils, OllamaClient
+from src.testing.mock_llm import MockLLMClient, LLMTestUtils
+from src.framework.utils import OllamaClient
 
 
 @pytest.fixture(scope="session")
@@ -21,5 +22,4 @@ def llm_judge_client():
 
 @pytest.fixture(scope="session")
 def test_utils(llm_judge_client):
-    return TestUtils(llm_judge_client)
-
+    return LLMTestUtils(llm_judge_client)

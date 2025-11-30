@@ -1,0 +1,32 @@
+test_id: RAGAS_013
+description: 代码片段格式 - 指定语言与 fenced 代码块
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是示例工程师，请提供简洁的示例代码。'
+user_instruction_prompt: '提供1-2段Python示例，使用```python fenced代码块，行数不超过40。'
+user_input: 请给出使用JWT进行认证的Python示例（包含请求头）。
+context_data_file: test_data/technical_documentation.json
+evaluation_criteria:
+- type: ragas_metric
+  metric: answer_relevance
+  threshold: 0.8
+acceptance_criteria:
+  format:
+    output_style: markdown
+    code_checks:
+      language: 'python'
+      require_fenced: true
+      min_snippets: 1
+      max_snippets: 2
+      max_lines: 40
+    citation:
+      required: true
+      min: 1
+      format: chunk_id
+  content:
+    must_cover_keywords: ['JWT','Authorization','Bearer','requests']
+    must_not_include: []
+  metrics:
+  - metric: answer_relevance
+    min_score: 0.8

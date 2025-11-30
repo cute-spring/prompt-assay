@@ -1,0 +1,44 @@
+test_id: RAGAS_011
+description: JSON Schema 严格校验 - 响应必须符合定义的Schema
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是API文档撰写者，请输出符合Schema的JSON。'
+user_instruction_prompt: '仅输出JSON，不要额外文本。'
+user_input: 请按照API列表Schema输出项目主要接口与认证信息。
+context_data_file: test_data/technical_documentation.json
+evaluation_criteria:
+- type: ragas_metric
+  metric: answer_relevance
+  threshold: 0.8
+acceptance_criteria:
+  format:
+    output_style: json
+    json_schema:
+      type: object
+      required: [overview, items, references]
+      properties:
+        overview: { type: string }
+        items:
+          type: array
+          items:
+            type: object
+            required: [name, path, method, auth]
+            properties:
+              name: { type: string }
+              path: { type: string }
+              method: { type: string }
+              auth: { type: string }
+        references:
+          type: array
+          items: { type: string }
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords: [API, JWT, Bearer]
+    must_not_include: []
+  metrics:
+  - metric: answer_relevance
+    min_score: 0.8

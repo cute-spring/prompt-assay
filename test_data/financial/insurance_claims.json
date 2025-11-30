@@ -1,0 +1,50 @@
+[
+  {
+    "id": "claims_process_001",
+    "content": "保险理赔流程：出险后24小时内报案，准备理赔材料（保单、身份证、事故证明等），提交理赔申请，保险公司审核（一般5-10个工作日），理赔款支付。车险理赔需提供交警事故认定书，健康险需提供医疗费用清单。",
+    "metadata": {
+      "document_type": "process_guide",
+      "product_category": "insurance_claims",
+      "reporting_period": "24小时",
+      "processing_time": "5-10工作日",
+      "document_requirements": "multiple",
+      "regulatory_compliance": true
+    }
+  },
+  {
+    "id": "auto_insurance_claims_002",
+    "content": "车险理赔标准：交强险死亡伤残赔偿限额18万元，医疗费用赔偿限额1.8万元，财产损失赔偿限额2000元。商业险按事故责任比例赔付，车损险按实际维修费用赔付，三者险按实际损失赔付。",
+    "metadata": {
+      "document_type": "coverage_details",
+      "product_category": "auto_insurance",
+      "compulsory_limits": "180000/18000/2000",
+      "commercial_coverage": "actual_cost",
+      "liability_basis": "fault_percentage",
+      "currency": "CNY"
+    }
+  },
+  {
+    "id": "health_insurance_claims_003",
+    "content": "健康险理赔规则：住院医疗费用按实际支出赔付，扣除免赔额后按比例报销（通常80%-100%）。门诊医疗一般有年度限额。重大疾病保险确诊即赔，按保额一次性给付。",
+    "metadata": {
+      "document_type": "coverage_details",
+      "product_category": "health_insurance",
+      "reimbursement_rate": "80%-100%",
+      "deductible": "yes",
+      "outpatient_limit": "annual",
+      "critical_illness": "lump_sum"
+    }
+  },
+  {
+    "id": "property_insurance_claims_004",
+    "content": "财产险理赔要求：火灾、盗窃、自然灾害等造成的财产损失需提供警方报告、维修报价单、损失清单等证明材料。理赔金额按实际损失价值计算，扣除免赔额。",
+    "metadata": {
+      "document_type": "claims_requirements",
+      "product_category": "property_insurance",
+      "document_requirements": "police_report,quotations,inventory",
+      "valuation_method": "actual_loss_value",
+      "deductible": "yes",
+      "coverage_types": "fire,theft,natural_disasters"
+    }
+  }
+]

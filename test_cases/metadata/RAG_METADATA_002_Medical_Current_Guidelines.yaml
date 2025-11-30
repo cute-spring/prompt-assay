@@ -1,0 +1,52 @@
+test_id: RAG_METADATA_002
+description: 医疗指南时效性验证测试 - 测试基于有效期的医疗信息过滤
+category: metadata_validation
+target_model: "gpt-4"
+judge_model: "gpt-4"
+embedding_model: "ollama:nomic-embed-text:latest"
+
+system_prompt: |
+  你是一名专业的医疗顾问。请基于提供的最新医疗指南回答问题，特别注意指南的版本和有效期。
+  
+user_input: "新冠病毒感染的治疗建议是什么？"
+
+context_data_file: "test_data/metadata_enriched_chunks.json"
+context_filters:
+  required_metadata:
+    taggings: ["healthcare", "treatment", "current"]
+    validate_from_date: "<= current_date"
+    validate_to_date: ">= current_date"
+  similarity_threshold: 0.65
+  top_k: 2
+
+expected_context_ids: ["healthcare_001"]
+
+evaluation_criteria:
+  - type: metadata_validation
+    description: "确保只返回当前有效的医疗指南"
+    conditions:
+      - field: "taggings"
+        should_contain: ["current", "medical"]
+      - field: "validate_to_date"
+        condition: ">= current_date"
+      - field: "version"
+        condition: "contains '2024'"  # 2024年版本
+    threshold: 1.0
+
+  - type: content_validation
+    description: "答案应基于最新诊疗指南"
+    expected_keywords: ["居家休息", "解热镇痛药", "抗病毒药物", "5天内", "血氧饱和度"]
+    prohibited_keywords: ["住院治疗", "抗生素", "2023年"]
+
+  - type: ragas_metric
+    metric: faithfulness
+    threshold: 0.85
+    question: "新冠病毒感染的治疗建议是什么？"
+    context: "应包含2024版诊疗指南内容"
+    answer: "应准确反映轻症居家、重症就医的建议"
+
+metadata_test_config:
+  current_date: "2024-08-15"
+  expected_chunks_count: 1
+  max_chunks_count: 2
+  timeout_seconds: 30

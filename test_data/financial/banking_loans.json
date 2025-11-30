@@ -1,0 +1,48 @@
+[
+  {
+    "id": "loan_application_docs_001",
+    "content": "个人贷款申请材料清单：身份证、户口本、收入证明（近6个月银行流水或工资单）、工作证明（劳动合同或在职证明）、房产证明（如有）、贷款用途证明。所有材料需提供原件及复印件。",
+    "metadata": {
+      "document_type": "application_guide",
+      "product_category": "personal_loan",
+      "min_amount": 10000,
+      "max_amount": 500000,
+      "currency": "CNY",
+      "required_documents": ["身份证", "收入证明", "工作证明"]
+    }
+  },
+  {
+    "id": "personal_loan_requirements_002",
+    "content": "个人贷款申请条件：年龄22-60周岁，有稳定工作和收入来源，月收入不低于5000元，信用记录良好无逾期。特殊人群（公务员、教师、医生等）可享受优惠利率。",
+    "metadata": {
+      "document_type": "requirements",
+      "product_category": "personal_loan",
+      "min_age": 22,
+      "max_age": 60,
+      "min_income": 5000,
+      "currency": "CNY",
+      "credit_requirements": "良好"
+    }
+  },
+  {
+    "id": "documents_checklist_003",
+    "content": "贷款申请文档核对清单：1. 身份证明文件齐全 2. 收入证明真实有效 3. 工作证明在有效期内 4. 贷款用途明确合理 5. 信用报告无不良记录 6. 抵押物证明（如适用）",
+    "metadata": {
+      "document_type": "checklist",
+      "product_category": "personal_loan",
+      "checklist_items": ["身份证明", "收入证明", "工作证明", "信用报告"],
+      "validation_required": true
+    }
+  },
+  {
+    "id": "income_verification_004",
+    "content": "收入验证标准：银行流水需显示连续6个月收入，月均收入不低于申请金额的2倍。自雇人士需提供营业执照和纳税证明。兼职收入需提供相关合同和流水证明。",
+    "metadata": {
+      "document_type": "verification_guide",
+      "product_category": "personal_loan",
+      "income_verification_period": "6个月",
+      "income_multiplier": 2,
+      "documentation_required": ["银行流水", "纳税证明", "营业执照"]
+    }
+  }
+]

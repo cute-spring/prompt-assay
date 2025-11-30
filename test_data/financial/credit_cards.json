@@ -1,0 +1,50 @@
+[
+  {
+    "id": "credit_card_products_001",
+    "content": "信用卡产品介绍：普卡年费0-100元，金卡年费200-600元，白金卡年费1000-3600元。免息期最长50天，取现手续费2%-3%，最低10元。积分可兑换航空里程、酒店住宿、商品等。",
+    "metadata": {
+      "document_type": "product_description",
+      "product_category": "credit_card",
+      "annual_fee": "0-3600元",
+      "interest_free_period": "20-50天",
+      "currency": "CNY",
+      "reward_program": true
+    }
+  },
+  {
+    "id": "card_benefits_002",
+    "content": "信用卡权益：白金卡享机场贵宾厅、航空意外险、旅行不便险、医疗救援等权益。部分卡片提供消费返现、多倍积分、酒店会员 status匹配等特色权益。年消费满额可减免年费。",
+    "metadata": {
+      "document_type": "benefits_guide",
+      "product_category": "credit_card",
+      "card_tier": "platinum",
+      "insurance_coverage": true,
+      "travel_benefits": true,
+      "lifestyle_benefits": true
+    }
+  },
+  {
+    "id": "application_requirements_003",
+    "content": "信用卡申请要求：年龄18-65周岁，有稳定工作和收入来源，信用记录良好。需提供身份证、收入证明、工作证明等材料。额度根据申请人资质核定，一般普卡1-5万元，金卡5-10万元，白金卡10万元以上。",
+    "metadata": {
+      "document_type": "application_guide",
+      "product_category": "credit_card",
+      "min_age": 18,
+      "max_age": 65,
+      "income_requirement": true,
+      "credit_check": true
+    }
+  },
+  {
+    "id": "dispute_resolution_004",
+    "content": "信用卡争议处理：如对交易有异议，可在交易发生后60天内提出争议申请。银行将在45天内完成调查并回复结果。盗刷损失由银行承担，但需持卡人及时挂失和报案。",
+    "metadata": {
+      "document_type": "policy_document",
+      "product_category": "credit_card",
+      "dispute_period": "60天",
+      "investigation_period": "45天",
+      "fraud_protection": true,
+      "regulatory_compliance": true
+    }
+  }
+]

@@ -140,3 +140,16 @@ regulatory_requirements:
 8. 运行测试验证用例效果
 
 通过遵循这个模板，您可以创建标准化、可维护的测试用例，确保测试的一致性和可靠性。
+
+## 🔗 RAG/RAGAS 扩展：上下文绑定与 API 检索
+
+- 上下文字段：
+  - `corpus_spec.context_data_file` 指向上下文数据文件（JSON）。
+  - 可选 `metadata.context_chunk_ids` 显式绑定用于评估的 chunk ID 集合（稳定可复现）。
+- chunk ID 生成规则：`sha256(f"{file_path}::{original_id_or_index}::{content}")`。
+- REST API 端点（Mock）：
+  - `GET /test-cases` 支持 `include_context`、`top_k`、`preview_chars`、`bound_only` 参数。
+  - `GET /test-cases/{case_id}` 返回单个用例，支持相同上下文参数。
+  - `GET /chunks/{chunk_id}` 返回 chunk 全文详情（受控于 `test_data/`）。
+  - `POST /admin/reload` 重新加载最新用例与 chunk 索引。
+- 转换脚本：`scripts/load_ragas_test_cases.py` 会读取 YAML、写入 `test_data/ragas_mock_cases.json`，并在存在 `context_data_file` 时生成 `metadata.context_chunk_ids`。

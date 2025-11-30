@@ -1,22 +1,55 @@
 test_id: RAGAS_006
 description: 装饰器模式测试 - 展示@with_ragas的无侵入集成
-target_model: "mock-llm"
-judge_model: "mock-llm"
-embedding_model: "ollama:nomic-embed-text:latest"
-system_prompt: |
-  你是一名性能工程师。基于提供的上下文说明常见的性能优化措施。
-user_input: "如何优化项目的性能？"
-context_data_file: "test_data/technical_documentation.json"
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是一名性能工程师。基于提供的上下文说明常见的性能优化措施。
+
+  '
+user_input: 如何优化项目的性能？
+context_data_file: test_data/technical_documentation.json
 evaluation_criteria:
-  - type: ragas_metric
-    metric: answer_relevance
-    threshold: 0.7
-    question: "如何优化项目的性能？"
-    context: |
-      性能优化措施包括：数据库查询优化与索引、Redis缓存、异步处理、懒加载、算法优化、CDN、HTTP/2、连接复用、性能监控与瓶颈分析。
-    answer: |
-      项目性能优化可以从多个层面进行：
-      - 数据库层面：优化SQL查询，添加索引，使用连接池
-      - 缓存层面：使用Redis缓存，设置过期策略
-      - 代码层面：异步处理、懒加载、算法优化
-      - 网络层面：CDN加速、HTTP/2、连接复用
+- type: ragas_metric
+  metric: answer_relevance
+  threshold: 0.7
+  question: 如何优化项目的性能？
+  context: '性能优化措施包括：数据库查询优化与索引、Redis缓存、异步处理、懒加载、算法优化、CDN、HTTP/2、连接复用、性能监控与瓶颈分析。
+
+    '
+  answer: '项目性能优化可以从多个层面进行：
+
+    - 数据库层面：优化SQL查询，添加索引，使用连接池
+
+    - 缓存层面：使用Redis缓存，设置过期策略
+
+    - 代码层面：异步处理、懒加载、算法优化
+
+    - 网络层面：CDN加速、HTTP/2、连接复用
+
+    '
+acceptance_criteria:
+  format:
+    output_style: markdown
+    require_bullets: true
+    require_sections:
+    - 概述
+    - 措施
+    - 参考
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords:
+    - requests
+    - JSON
+    - json
+    - Bearer
+    - GET
+    - HTTP
+    - POST
+    - Python
+    must_not_include: []
+  metrics:
+  - metric: answer_relevance
+    min_score: 0.7

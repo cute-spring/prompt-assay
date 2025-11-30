@@ -1,18 +1,46 @@
 test_id: RAGAS_R108
 description: 异常输入处理示例（空答案）
-target_model: "mock-llm"
-judge_model: "mock-llm"
-embedding_model: "ollama:nomic-embed-text:latest"
-system_prompt: |
-  你是一名财务分析师。回答问题。
-user_input: "公司2024年第三季度的业绩如何？"
-context_data_file: "test_data/market_research.json"
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是一名财务分析师。回答问题。
+
+  '
+user_input: 公司2024年第三季度的业绩如何？
+context_data_file: test_data/market_research.json
 evaluation_criteria:
-  - type: ragas_metric
-    metric: faithfulness
-    threshold: 0.7
-    should_pass: false
-    question: "公司2024年第三季度的业绩如何？"
-    context: |
-      公司报告2024年第三季度总收入增长8%。
-    answer: ""
+- type: ragas_metric
+  metric: faithfulness
+  threshold: 0.7
+  should_pass: false
+  question: 公司2024年第三季度的业绩如何？
+  context: '公司报告2024年第三季度总收入增长8%。
+
+    '
+  answer: ''
+acceptance_criteria:
+  format:
+    output_style: markdown
+    require_bullets: true
+    require_sections:
+    - 概述
+    - 措施
+    - 参考
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords:
+    - AI
+    - '2024'
+    - 2024-2025
+    - '25'
+    - '28'
+    - '32'
+    - '38'
+    - '45'
+    must_not_include: []
+  metrics:
+  - metric: faithfulness
+    min_score: 0.7

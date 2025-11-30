@@ -1,18 +1,46 @@
 test_id: RAGAS_R106
 description: 上下文相关性空上下文失败示例
-target_model: "mock-llm"
-judge_model: "mock-llm"
-embedding_model: "ollama:nomic-embed-text:latest"
-system_prompt: |
-  你是一名产品经理。回答产品功能，但不给上下文。
-user_input: "产品的主要功能是什么？"
-context_data_file: "test_data/technical_documentation.json"
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是一名产品经理。回答产品功能，但不给上下文。
+
+  '
+user_input: 产品的主要功能是什么？
+context_data_file: test_data/technical_documentation.json
 evaluation_criteria:
-  - type: ragas_metric
-    metric: context_relevance
-    threshold: 0.7
-    should_pass: false
-    question: "产品的主要功能是什么？"
-    context: ""
-    answer: |
-      产品支持UI主题切换和动画效果。
+- type: ragas_metric
+  metric: context_relevance
+  threshold: 0.7
+  should_pass: false
+  question: 产品的主要功能是什么？
+  context: ''
+  answer: '产品支持UI主题切换和动画效果。
+
+    '
+acceptance_criteria:
+  format:
+    output_style: markdown
+    require_bullets: true
+    require_sections:
+    - 概述
+    - 措施
+    - 参考
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords:
+    - requests
+    - JSON
+    - json
+    - Bearer
+    - GET
+    - HTTP
+    - POST
+    - Python
+    must_not_include: []
+  metrics:
+  - metric: context_relevance
+    min_score: 0.7

@@ -1,0 +1,142 @@
+{
+  "test_cases": [
+    {
+      "case_id": "TC001",
+      "content_text": "2024年第三季度个人定期存款利率政策：3个月期年化利率1.8%，6个月期2.1%，1年期2.5%，2年期2.8%，3年期3.0%。大额存单（20万元以上）额外上浮0.2%。此利率适用于新开户客户，存量客户续存按原利率执行。利率调整周期为季度，下次调整时间为2024年10月1日。",
+      "title": "2024-Q3个人定期存款利率表",
+      "tags": ["banking", "deposit", "interest_rate", "current", "retail"],
+      "valid_from": "2024-07-01",
+      "valid_to": "2024-09-30",
+      "relevance_score": 0.85,
+      "category": "finance",
+      "status": "active",
+      "created_at": "2024-06-15T10:00:00Z",
+      "updated_at": "2024-06-15T10:00:00Z"
+    },
+    {
+      "case_id": "TC002",
+      "content_text": "中小企业信用贷款额度最高500万元，利率LPR+0.8%；制造业专项贷款额度最高2000万元，利率LPR+0.5%。申请条件：注册时间满2年，年营业额100万元以上，无不良信用记录。优惠政策有效期至2024年12月31日。",
+      "title": "中小企业贷款优惠政策",
+      "tags": ["banking", "loan", "sme", "corporate", "current"],
+      "valid_from": "2024-01-01",
+      "valid_to": "2024-12-31",
+      "relevance_score": 0.78,
+      "category": "finance",
+      "status": "active",
+      "created_at": "2024-01-10T14:30:00Z",
+      "updated_at": "2024-01-10T14:30:00Z"
+    },
+    {
+      "case_id": "TC003",
+      "content_text": "高血压患者日常管理指南：每日监测血压（早晚各一次），保持低盐饮食（每日食盐摄入量<6g），适量运动（每周至少150分钟中等强度有氧运动），定期服药（遵医嘱），控制体重（BMI保持在18.5-23.9）。避免吸烟和过量饮酒。",
+      "title": "高血压患者管理指南",
+      "tags": ["medical", "hypertension", "guideline", "current", "chronic_disease"],
+      "valid_from": "2024-01-01",
+      "valid_to": "2024-12-31",
+      "relevance_score": 0.92,
+      "category": "medical",
+      "status": "active",
+      "created_at": "2024-02-20T09:15:00Z",
+      "updated_at": "2024-02-20T09:15:00Z"
+    },
+    {
+      "case_id": "TC004",
+      "content_text": "糖尿病饮食控制原则：控制总热量摄入（根据体重和活动量计算），均衡营养分配（碳水化合物50-60%，蛋白质15-20%，脂肪20-30%），定时定量进餐，避免高糖食物和饮料。建议多吃高纤维食物，如全谷物、蔬菜和豆类。",
+      "title": "糖尿病饮食控制指南",
+      "tags": ["medical", "diabetes", "nutrition", "guideline", "current"],
+      "valid_from": "2024-01-01",
+      "valid_to": "2024-12-31",
+      "relevance_score": 0.88,
+      "category": "medical",
+      "status": "active",
+      "created_at": "2024-03-05T11:20:00Z",
+      "updated_at": "2024-03-05T11:20:00Z"
+    },
+    {
+      "case_id": "TC005",
+      "content_text": "电商平台用户退货政策：7天内无理由退货（商品完好未使用），15天内质量问题退货（需提供证据），30天内维修服务。退货流程：用户申请→客服审核→快递取件→质检入库→退款处理。特殊商品（生鲜、定制商品等）不适用无理由退货。",
+      "title": "电商平台退货政策",
+      "tags": ["ecommerce", "return_policy", "customer_service", "current"],
+      "valid_from": "2024-01-01",
+      "valid_to": "2024-12-31",
+      "relevance_score": 0.75,
+      "category": "ecommerce",
+      "status": "active",
+      "created_at": "2024-01-15T16:45:00Z",
+      "updated_at": "2024-01-15T16:45:00Z"
+    },
+    {
+      "case_id": "TC006",
+      "content_text": "在线教育平台课程学习指南：每周建议学习时间5-10小时，完成所有视频课程和练习作业，参与讨论区互动，按时提交期末项目。学习资源包括视频讲座、阅读材料、编程练习和在线测验。技术支持可通过帮助中心或邮件联系。",
+      "title": "在线课程学习指南",
+      "tags": ["education", "online_learning", "guideline", "current"],
+      "valid_from": "2024-01-01",
+      "valid_to": "2024-12-31",
+      "relevance_score": 0.82,
+      "category": "education",
+      "status": "active",
+      "created_at": "2024-02-10T09:30:00Z",
+      "updated_at": "2024-02-10T09:30:00Z"
+    },
+    {
+      "case_id": "TC007",
+      "content_text": "云计算服务使用规范：确保数据安全加密存储，定期备份重要数据，监控资源使用情况，及时续费避免服务中断。禁止用于非法活动或攻击他人系统。技术支持响应时间：紧急问题2小时内，一般问题24小时内。",
+      "title": "云服务使用规范",
+      "tags": ["technology", "cloud_computing", "guideline", "security"],
+      "valid_from": "2024-01-01",
+      "valid_to": "2024-12-31",
+      "relevance_score": 0.79,
+      "category": "technology",
+      "status": "active",
+      "created_at": "2024-03-20T14:20:00Z",
+      "updated_at": "2024-03-20T14:20:00Z"
+    },
+    {
+      "case_id": "TC008",
+      "content_text": "移动应用用户隐私政策：我们收集必要的信息以提供服务，包括设备信息、使用数据和位置信息（如授权）。数据用于改善服务、个性化推荐和安全保障。用户可随时管理隐私设置和删除账户。我们不会出售用户数据给第三方。",
+      "title": "移动应用隐私政策",
+      "tags": ["technology", "privacy", "policy", "legal", "current"],
+      "valid_from": "2024-01-01",
+      "valid_to": "2024-12-31",
+      "relevance_score": 0.86,
+      "category": "technology",
+      "status": "active",
+      "created_at": "2024-01-25T11:10:00Z",
+      "updated_at": "2024-01-25T11:10:00Z"
+    },
+    {
+      "case_id": "TC009",
+      "content_text": "2023年企业年金投资政策：固定收益类资产配置比例40-60%，权益类资产20-40%，另类投资不超过10%。年度收益率目标5-8%，风险控制要求最大回撤不超过15%。该政策已于2023年12月31日到期。",
+      "title": "2023年企业年金投资政策",
+      "tags": ["finance", "pension", "investment", "deprecated"],
+      "valid_from": "2023-01-01",
+      "valid_to": "2023-12-31",
+      "relevance_score": 0.65,
+      "category": "finance",
+      "status": "inactive",
+      "created_at": "2023-01-05T09:00:00Z",
+      "updated_at": "2023-12-31T23:59:59Z"
+    },
+    {
+      "case_id": "TC010",
+      "content_text": "新冠肺炎疫情防控指南（2022版）：佩戴口罩、保持社交距离、勤洗手、定期通风。出现症状及时就医并进行核酸检测。该指南已被2023年新版指南取代。",
+      "title": "新冠疫情防控指南（旧版）",
+      "tags": ["medical", "covid19", "prevention", "deprecated"],
+      "valid_from": "2022-01-01",
+      "valid_to": "2022-12-31",
+      "relevance_score": 0.45,
+      "category": "medical",
+      "status": "inactive",
+      "created_at": "2022-01-10T08:30:00Z",
+      "updated_at": "2022-12-31T23:59:59Z"
+    }
+  ],
+  "metadata": {
+    "total_count": 10,
+    "active_count": 8,
+    "inactive_count": 2,
+    "categories": ["finance", "medical", "ecommerce", "education", "technology"],
+    "generated_at": "2024-08-15T10:00:00Z",
+    "version": "1.0.0"
+  }
+}

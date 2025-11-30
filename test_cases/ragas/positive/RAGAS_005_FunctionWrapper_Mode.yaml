@@ -1,24 +1,59 @@
 test_id: RAGAS_005
 description: 函数包装器模式测试 - 展示直接API调用的精细控制
-target_model: "mock-llm"
-judge_model: "mock-llm"
-embedding_model: "ollama:nomic-embed-text:latest"
-system_prompt: |
-  你是一名安全架构师。请基于安全上下文生成安全措施说明。
-user_input: "项目的安全措施包括哪些方面？"
-context_data_file: "test_data/technical_documentation.json"
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是一名安全架构师。请基于安全上下文生成安全措施说明。
+
+  '
+user_input: 项目的安全措施包括哪些方面？
+context_data_file: test_data/technical_documentation.json
 evaluation_criteria:
-  - type: ragas_metric
-    metric: faithfulness
-    threshold: 0.7
-    question: "项目的安全措施包括哪些方面？"
-    context: |
-      项目安全措施包括：TLS 1.3加密、JWT认证、RBAC权限、数据库加密、审计日志、安全扫描、GDPR/ISO27001合规。
-    answer: |
-      项目实施了多层次的安全措施：
-      - 通信安全：所有数据传输都使用TLS 1.3加密协议
-      - 访问控制：基于JWT的认证和RBAC权限管理系统
-      - 数据保护：数据库层面加密，敏感信息额外加密存储
-      - 监控审计：完整的操作日志记录和安全审计功能
-      - 安全测试：定期进行漏洞扫描和渗透测试
-      - 合规认证：符合GDPR、ISO27001等国际安全标准
+- type: ragas_metric
+  metric: faithfulness
+  threshold: 0.7
+  question: 项目的安全措施包括哪些方面？
+  context: '项目安全措施包括：TLS 1.3加密、JWT认证、RBAC权限、数据库加密、审计日志、安全扫描、GDPR/ISO27001合规。
+
+    '
+  answer: '项目实施了多层次的安全措施：
+
+    - 通信安全：所有数据传输都使用TLS 1.3加密协议
+
+    - 访问控制：基于JWT的认证和RBAC权限管理系统
+
+    - 数据保护：数据库层面加密，敏感信息额外加密存储
+
+    - 监控审计：完整的操作日志记录和安全审计功能
+
+    - 安全测试：定期进行漏洞扫描和渗透测试
+
+    - 合规认证：符合GDPR、ISO27001等国际安全标准
+
+    '
+acceptance_criteria:
+  format:
+    output_style: markdown
+    require_bullets: true
+    require_sections:
+    - 概述
+    - 措施
+    - 参考
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords:
+    - requests
+    - JSON
+    - JWT
+    - RBAC
+    - TLS
+    - json
+    - 审计日志
+    - Bearer
+    must_not_include: []
+  metrics:
+  - metric: faithfulness
+    min_score: 0.7

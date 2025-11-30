@@ -1,0 +1,182 @@
+# API配置
+# 用于测试框架与外部系统的集成
+
+# 数据库API配置
+database_api:
+  # 生产环境配置
+  production:
+    base_url: "https://api.your-production-system.com/v1"
+    api_key: "${PRODUCTION_API_KEY}"  # 从环境变量读取
+    timeout: 30
+    max_workers: 10
+    batch_size: 100
+  
+  # 测试环境配置  
+  staging:
+    base_url: "https://api.staging.your-system.com/v1"
+    api_key: "${STAGING_API_KEY}"  # 从环境变量读取
+    timeout: 30
+    max_workers: 8
+    batch_size: 50
+  
+  # 开发环境配置
+  development:
+    base_url: "https://api.dev.your-system.com/v1"
+    api_key: "${DEV_API_KEY}"  # 从环境变量读取
+    timeout: 30
+    max_workers: 5
+    batch_size: 20
+
+# Mock API配置
+mock_api:
+  # Mock服务器配置
+  server:
+    host: "0.0.0.0"
+    port: 8000
+    reload: false
+    log_level: "info"
+  
+  # Mock数据配置
+  data:
+    file_path: "test_data/mock_test_cases.json"
+    default_count: 50
+    categories: ["finance", "medical", "ecommerce", "education", "technology"]
+    
+  # 客户端配置
+  client:
+    base_url: "http://localhost:8000"
+    timeout: 10
+    retry_attempts: 2
+    cache_ttl: 300  # 5分钟缓存
+
+# 通用API配置
+common:
+  # 请求重试配置
+  retry:
+    max_attempts: 3
+    backoff_factor: 1
+    min_wait: 1
+    max_wait: 10
+  
+  # 缓存配置
+  cache:
+    enabled: true
+    ttl: 300  # 5分钟
+    max_size: 1000
+  
+  # 超时配置
+  timeouts:
+    connect: 5
+    read: 10
+    write: 10
+    total: 30
+  
+  # 认证配置
+  auth:
+    type: "bearer"  # bearer, basic, api_key
+    token_header: "Authorization"
+    token_prefix: "Bearer"
+
+# 测试用例查询参数
+test_case_query:
+  # 默认查询参数
+  default:
+    status: "active"
+    limit: 100
+    offset: 0
+  
+  # 分类查询参数
+  by_category:
+    finance:
+      tags: ["banking", "investment", "loan"]
+      min_score: 0.7
+    medical:
+      tags: ["guideline", "treatment", "diagnosis"]
+      min_score: 0.8
+    ecommerce:
+      tags: ["shopping", "payment", "customer_service"]
+      min_score: 0.6
+  
+  # 时间范围过滤
+  date_ranges:
+    current:  # 当前有效
+      valid_from: "today"
+      valid_to: "today + 365 days"
+    recent:   # 最近3个月
+      valid_from: "today - 90 days"
+      valid_to: "today + 90 days"
+    historical:  # 历史数据
+      valid_from: "2020-01-01"
+      valid_to: "2023-12-31"
+
+# 批量处理配置
+batch_processing:
+  # 批量大小
+  sizes:
+    small: 10
+    medium: 50
+    large: 100
+    xlarge: 200
+  
+  # 并发配置
+  concurrency:
+    max_workers: 10
+    queue_size: 100
+    timeout_per_batch: 300
+  
+  # 错误处理
+  error_handling:
+    max_errors: 10
+    retry_failed: true
+    skip_invalid: true
+
+# 监控和日志配置
+monitoring:
+  # 性能监控
+  performance:
+    enabled: true
+    sample_rate: 0.1  # 10%的请求
+    metrics: ["response_time", "error_rate", "throughput"]
+  
+  # 日志配置
+  logging:
+    level: "INFO"
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    file: "logs/api_integration.log"
+    max_size: 10485760  # 10MB
+    backup_count: 5
+
+# 环境特定覆盖
+environments:
+  production:
+    database_api: ${database_api.production}
+    mock_api:
+      enabled: false
+    monitoring:
+      enabled: true
+      sample_rate: 1.0
+  
+  staging:
+    database_api: ${database_api.staging}
+    mock_api:
+      enabled: false
+    monitoring:
+      enabled: true
+      sample_rate: 0.5
+  
+  development:
+    database_api: ${database_api.development}
+    mock_api:
+      enabled: true  # 开发环境启用Mock
+    monitoring:
+      enabled: false
+  
+  test:
+    database_api:
+      base_url: "http://localhost:8000"  # 使用Mock服务器
+      api_key: "mock_api_key"
+      timeout: 5
+    mock_api:
+      enabled: true
+    monitoring:
+      enabled: false

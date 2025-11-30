@@ -1,0 +1,50 @@
+[
+  {
+    "id": "refinancing_options_001",
+    "content": "房贷转按揭选择：同行转按揭手续费较低（0.1%-0.5%），利率可协商；跨行转按揭可享受更低利率但手续费较高（0.5%-1%）。当前市场首套房转按揭利率可低至3.4%，二套房转按揭利率约4.4%。",
+    "metadata": {
+      "document_type": "product_options",
+      "product_category": "mortgage_refinancing",
+      "fee_structure": "0.1%-1%",
+      "rate_range": "3.4%-4.4%",
+      "processing_time": "15-30天",
+      "currency": "CNY"
+    }
+  },
+  {
+    "id": "eligibility_criteria_002",
+    "content": "转按揭资格要求：原房贷还款满1年以上，信用记录良好，收入稳定且足以覆盖新贷款月供。房屋估值需高于剩余贷款金额，贷款成数一般不超过70%。需要提供收入证明、房产证、原贷款合同等材料。",
+    "metadata": {
+      "document_type": "eligibility_guide",
+      "product_category": "mortgage_refinancing",
+      "min_repayment_period": "1年",
+      "credit_requirement": "良好",
+      "loan_to_value": "≤70%",
+      "document_requirements": "multiple"
+    }
+  },
+  {
+    "id": "cost_benefit_analysis_003",
+    "content": "转按揭成本效益分析：以100万元贷款为例，利率从5%降至3.8%，每年可节省利息约1.2万元。需权衡手续费（约5000-10000元）与节省的利息，一般建议利率差超过0.5%时考虑转按揭。",
+    "metadata": {
+      "document_type": "analysis_guide",
+      "product_category": "mortgage_refinancing",
+      "break_even_period": "6-12个月",
+      "min_rate_difference": "0.5%",
+      "example_calculation": "100万元贷款",
+      "annual_savings": "约1.2万元"
+    }
+  },
+  {
+    "id": "process_timeline_004",
+    "content": "转按揭办理流程：咨询比较（1-3天）→ 申请预审（3-5天）→ 房产评估（5-7天）→ 银行审批（7-10天）→ 抵押登记（3-5天）→ 放款结清（2-3天）。全程约3-4周。",
+    "metadata": {
+      "document_type": "process_timeline",
+      "product_category": "mortgage_refinancing",
+      "total_duration": "3-4周",
+      "steps": "6",
+      "fastest_completion": "15天",
+      "typical_completion": "21-28天"
+    }
+  }
+]

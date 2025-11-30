@@ -1,0 +1,41 @@
+test_id: RAGAS_009
+description: 中文响应质量测试 - 语言与覆盖检查
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: 你是一名中文技术写作者，请用中文回答。
+user_instruction_prompt: 使用中文，结构清晰，列出要点并引用上下文。
+user_input: 如何在项目中配置环境变量并保证安全？
+context_data_file: test_data/technical_documentation.json
+evaluation_criteria:
+- type: ragas_metric
+  metric: answer_relevance
+  threshold: 0.8
+- type: ragas_metric
+  metric: faithfulness
+  threshold: 0.7
+acceptance_criteria:
+  format:
+    output_style: markdown
+    require_bullets: true
+    require_sections:
+    - 概述
+    - 步骤
+    - 参考
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords:
+    - .env
+    - 环境变量
+    - 密钥
+    - RBAC
+    - JWT
+    must_not_include: []
+  metrics:
+  - metric: faithfulness
+    min_score: 0.7
+  - metric: answer_relevance
+    min_score: 0.8

@@ -1,0 +1,39 @@
+test_id: RAGAS_008
+description: 表格结构化输出测试 - 使用Markdown表格并引用上下文
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是平台工程师，请用Markdown表格总结安全机制。'
+user_instruction_prompt: '使用Markdown表格，列包含: 名称, 用途, 安全级别；表后附参考。'
+user_input: 请将项目中的安全机制以表格形式总结并说明用途。
+context_data_file: test_data/technical_documentation.json
+evaluation_criteria:
+- type: ragas_metric
+  metric: answer_relevance
+  threshold: 0.8
+- type: ragas_metric
+  metric: faithfulness
+  threshold: 0.7
+acceptance_criteria:
+  format:
+    output_style: markdown
+    require_bullets: false
+    require_sections:
+    - 表格
+    - 参考
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords:
+    - TLS 1.3
+    - JWT
+    - RBAC
+    - 审计日志
+    must_not_include: []
+  metrics:
+  - metric: faithfulness
+    min_score: 0.7
+  - metric: answer_relevance
+    min_score: 0.8

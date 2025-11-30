@@ -11,7 +11,7 @@ import pytest
 from typing import List, Dict, Any
 
 from src.vector_db import VectorDBFactory
-from src.framework.utils import TestUtils, MockLLMClient
+from src.testing.mock_llm import TestUtils, MockLLMClient
 
 
 def load_rag_query_rewrite_cases() -> List[str]:

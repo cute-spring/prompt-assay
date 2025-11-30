@@ -1,0 +1,2601 @@
+{
+  "test_cases": [
+    {
+      "case_id": "RAGAS_001",
+      "title": "高事实准确性测试 - 展示faithfulness指标的高分表现",
+      "content_text": "用户输入: 公司2024年第三季度的业绩如何？\n系统提示: 你是一名财务分析师。基于提供的财务上下文回答问题并生成专业描述。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "公司2024年第三季度的业绩如何？",
+        "system_prompt": "你是一名财务分析师。基于提供的财务上下文回答问题并生成专业描述。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/market_research.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7,
+            "question": "公司2024年第三季度的业绩如何？",
+            "context": "公司报告2024年第三季度财务业绩显示：\n- 总收入增长8%，达到12.5亿美元\n- 亚洲市场表现强劲，贡献了45%的增长\n- 净利润率为18%，较去年同期提升2个百分点\n- 现金流状况良好，运营现金流增长12%\n",
+            "answer": "根据公司2024年第三季度财报，业绩表现优异：\n- 总收入实现了8%的增长，达到12.5亿美元\n- 亚洲市场表现特别强劲，是增长的主要驱动力\n- 净利润率提升至18%，现金流状况也非常健康\n- 整体财务表现符合市场预期\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_001_Faithfulness_High.yaml",
+        "context_chunk_ids": [
+          "747fb0bd20e0b0b3468a2b9d51e420534a0bf7c688d809eea79b03117e7aca67",
+          "2846b569c37bd3c7bbdfcbb9c581acb81c6813cc4f640c2199336cd336ca8d81",
+          "71f16bfb0e6b4240f9bace2266d6af42e7b32af324bcad578c0837dd8ec34816",
+          "5441e89284469c2296633eb1da5ec4503a4f0beb59b5868081a62814c359e030",
+          "4474ed727a330369d25ff0dc2bf60e5f9706547cecce42d9468bea3ba5a311d0"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "AI",
+              "2024",
+              "45",
+              "12",
+              "12.5",
+              "18",
+              "2024-2025",
+              "25"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_006",
+      "title": "装饰器模式测试 - 展示@with_ragas的无侵入集成",
+      "content_text": "用户输入: 如何优化项目的性能？\n系统提示: 你是一名性能工程师。基于提供的上下文说明常见的性能优化措施。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_answer_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "如何优化项目的性能？",
+        "system_prompt": "你是一名性能工程师。基于提供的上下文说明常见的性能优化措施。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.7,
+            "question": "如何优化项目的性能？",
+            "context": "性能优化措施包括：数据库查询优化与索引、Redis缓存、异步处理、懒加载、算法优化、CDN、HTTP/2、连接复用、性能监控与瓶颈分析。\n",
+            "answer": "项目性能优化可以从多个层面进行：\n- 数据库层面：优化SQL查询，添加索引，使用连接池\n- 缓存层面：使用Redis缓存，设置过期策略\n- 代码层面：异步处理、懒加载、算法优化\n- 网络层面：CDN加速、HTTP/2、连接复用\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_006_Decorator_Mode.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST",
+              "Python"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_008",
+      "title": "表格结构化输出测试 - 使用Markdown表格并引用上下文",
+      "content_text": "用户输入: 请将项目中的安全机制以表格形式总结并说明用途。\n系统提示: 你是平台工程师，请用Markdown表格总结安全机制。",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_answer_relevance",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请将项目中的安全机制以表格形式总结并说明用途。",
+        "system_prompt": "你是平台工程师，请用Markdown表格总结安全机制。",
+        "user_instruction_prompt": "使用Markdown表格，列包含: 名称, 用途, 安全级别；表后附参考。",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.8
+          },
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_008_Table_Format.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": false,
+            "require_sections": [
+              "表格",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "TLS 1.3",
+              "JWT",
+              "RBAC",
+              "审计日志"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            },
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_007",
+      "title": "JSON 输出格式测试 - 要求结构化响应与引用",
+      "content_text": "用户输入: 请列出项目中的主要API端点及认证方式。\n系统提示: 你是技术支持工程师，请根据上下文以JSON结构回答。",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_answer_relevance",
+        "metric_context_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请列出项目中的主要API端点及认证方式。",
+        "system_prompt": "你是技术支持工程师，请根据上下文以JSON结构回答。",
+        "user_instruction_prompt": "仅输出一个JSON对象，包含字段: overview, items[], references[]，不要多余文本。",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.8,
+            "question": "项目有哪些主要API端点？认证如何配置？",
+            "context": "参考API文档与认证章节，包含Bearer Token、JWT、端点路径和示例。",
+            "answer": "{\"overview\":\"项目API与认证概述\",\"items\":[{\"name\":\"auth\",\"path\":\"/api/auth\",\"method\":\"POST\",\"auth\":\"JWT\"}],\"references\":[\"chunk_id:...\"]}"
+          },
+          {
+            "type": "ragas_metric",
+            "metric": "context_relevance",
+            "threshold": 0.7
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_007_JSONOutput_Format.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "json",
+            "require_bullets": false,
+            "require_sections": [],
+            "citation": {
+              "required": true,
+              "min": 1,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "API",
+              "JSON",
+              "Bearer",
+              "endpoint"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.8
+            },
+            {
+              "metric": "context_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_004",
+      "title": "多指标综合评估测试 - 同时验证三种Ragas指标",
+      "content_text": "用户输入: 请详细介绍我们产品的技术架构和主要特性\n系统提示: 你是一名架构师。基于提供的技术上下文回答架构和特性相关问题。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_faithfulness",
+        "metric_answer_relevance",
+        "metric_context_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请详细介绍我们产品的技术架构和主要特性",
+        "system_prompt": "你是一名架构师。基于提供的技术上下文回答架构和特性相关问题。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7,
+            "question": "请详细介绍我们产品的技术架构和主要特性",
+            "context": "产品技术架构：微服务、React+TypeScript、FastAPI、PostgreSQL、Redis、多LLM引擎\n主要特性：多提供商支持、智能路由、测试框架、监控告警、可扩展架构\n",
+            "answer": "我们的产品采用现代化的技术架构和丰富的功能特性：\n- 基于微服务架构，使用Docker进行容器化部署\n- 前端采用React和TypeScript\n- 后端使用Python FastAPI框架\n- 数据库使用PostgreSQL，缓存使用Redis\n- AI引擎集成多种模型提供商\n特性包括多提供商支持、智能路由、内置测试框架、监控告警、可扩展架构\n"
+          },
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.7,
+            "question": "请详细介绍我们产品的技术架构和主要特性",
+            "context": "同上",
+            "answer": "同上"
+          },
+          {
+            "type": "ragas_metric",
+            "metric": "context_relevance",
+            "threshold": 0.7,
+            "question": "请详细介绍我们产品的技术架构和主要特性",
+            "context": "同上",
+            "answer": "同上"
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_004_MultiMetric_Comprehensive.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST",
+              "Python"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            },
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.7
+            },
+            {
+              "metric": "context_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_005",
+      "title": "函数包装器模式测试 - 展示直接API调用的精细控制",
+      "content_text": "用户输入: 项目的安全措施包括哪些方面？\n系统提示: 你是一名安全架构师。请基于安全上下文生成安全措施说明。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "项目的安全措施包括哪些方面？",
+        "system_prompt": "你是一名安全架构师。请基于安全上下文生成安全措施说明。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7,
+            "question": "项目的安全措施包括哪些方面？",
+            "context": "项目安全措施包括：TLS 1.3加密、JWT认证、RBAC权限、数据库加密、审计日志、安全扫描、GDPR/ISO27001合规。\n",
+            "answer": "项目实施了多层次的安全措施：\n- 通信安全：所有数据传输都使用TLS 1.3加密协议\n- 访问控制：基于JWT的认证和RBAC权限管理系统\n- 数据保护：数据库层面加密，敏感信息额外加密存储\n- 监控审计：完整的操作日志记录和安全审计功能\n- 安全测试：定期进行漏洞扫描和渗透测试\n- 合规认证：符合GDPR、ISO27001等国际安全标准\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_005_FunctionWrapper_Mode.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "JWT",
+              "RBAC",
+              "TLS",
+              "json",
+              "审计日志",
+              "Bearer"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_003",
+      "title": "高上下文相关性测试 - 展示context_relevance指标的高分表现",
+      "content_text": "用户输入: 这个产品的主要功能特点是什么？\n系统提示: 你是一名产品经理。基于提供的产品上下文说明主要功能特点。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_context_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "这个产品的主要功能特点是什么？",
+        "system_prompt": "你是一名产品经理。基于提供的产品上下文说明主要功能特点。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "context_relevance",
+            "threshold": 0.7,
+            "question": "这个产品的主要功能特点是什么？",
+            "context": "智能写作助手产品功能特点：\n- AI辅助写作\n- 代码生成\n- 数据分析\n- 多语言支持\n- 实时协作\n- 模板库\n",
+            "answer": "这个智能写作助手产品具有以下主要功能特点：\n- AI辅助写作能力，可以帮助用户创作各种类型的内容\n- 代码生成功能，支持多种编程语言的开发工作\n- 数据分析和报告生成能力\n- 多语言支持，满足国际化需求\n- 实时协作功能，方便团队合作\n- 丰富的模板库资源\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_003_ContextRelevance_High.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST",
+              "Python"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "context_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_002",
+      "title": "高答案相关性测试 - 展示answer_relevance指标的高分表现",
+      "content_text": "用户输入: 如何配置项目的环境变量？\n系统提示: 你是一名平台开发工程师。基于项目上下文回答环境变量相关问题。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_answer_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "如何配置项目的环境变量？",
+        "system_prompt": "你是一名平台开发工程师。基于项目上下文回答环境变量相关问题。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.7,
+            "question": "如何配置项目的环境变量？",
+            "context": "项目使用环境变量来管理配置，包括：\n- API密钥和端点配置\n- 数据库连接字符串\n- 日志级别和输出设置\n- 功能开关和特性标志\n",
+            "answer": "配置项目环境变量的步骤如下：\n1. 创建.env文件或在系统环境变量中设置\n2. 设置API_KEY和API_ENDPOINT用于服务认证\n3. 配置DATABASE_URL用于数据库连接\n4. 设置LOG_LEVEL控制日志输出详细程度\n5. 使用特性标志如FEATURE_X_ENABLED来控制功能\n确保所有敏感信息都通过环境变量管理，不要硬编码在代码中。\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_002_AnswerRelevance_High.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "API",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_011",
+      "title": "JSON Schema 严格校验 - 响应必须符合定义的Schema",
+      "content_text": "用户输入: 请按照API列表Schema输出项目主要接口与认证信息。\n系统提示: 你是API文档撰写者，请输出符合Schema的JSON。",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_answer_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请按照API列表Schema输出项目主要接口与认证信息。",
+        "system_prompt": "你是API文档撰写者，请输出符合Schema的JSON。",
+        "user_instruction_prompt": "仅输出JSON，不要额外文本。",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.8
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_011_JSON_Schema_Strict.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "json",
+            "json_schema": {
+              "type": "object",
+              "required": [
+                "overview",
+                "items",
+                "references"
+              ],
+              "properties": {
+                "overview": {
+                  "type": "string"
+                },
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "path",
+                      "method",
+                      "auth"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string"
+                      },
+                      "path": {
+                        "type": "string"
+                      },
+                      "method": {
+                        "type": "string"
+                      },
+                      "auth": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "references": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "API",
+              "JWT",
+              "Bearer"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R002",
+      "title": "Ragas 答案相关性高分示例",
+      "content_text": "用户输入: 如何配置项目的环境变量？\n系统提示: 你是一名平台开发工程师。基于项目上下文回答性能优化相关问题。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_answer_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "如何配置项目的环境变量？",
+        "system_prompt": "你是一名平台开发工程师。基于项目上下文回答性能优化相关问题。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.7,
+            "question": "如何配置项目的环境变量？",
+            "context": "项目使用环境变量来管理配置，包括：\n- API密钥和端点配置\n- 数据库连接字符串\n- 日志级别和输出设置\n- 功能开关和特性标志\n",
+            "answer": "配置项目环境变量的步骤如下：\n1. 创建.env文件或在系统环境变量中设置\n2. 设置API_KEY和API_ENDPOINT用于服务认证\n3. 配置DATABASE_URL用于数据库连接\n4. 设置LOG_LEVEL控制日志输出详细程度\n5. 使用特性标志如FEATURE_X_ENABLED来控制功能\n确保所有敏感信息都通过环境变量管理，不要硬编码在代码中。\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_R002_AnswerRelevance_High.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "API",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_013",
+      "title": "代码片段格式 - 指定语言与 fenced 代码块",
+      "content_text": "用户输入: 请给出使用JWT进行认证的Python示例（包含请求头）。\n系统提示: 你是示例工程师，请提供简洁的示例代码。",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_answer_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请给出使用JWT进行认证的Python示例（包含请求头）。",
+        "system_prompt": "你是示例工程师，请提供简洁的示例代码。",
+        "user_instruction_prompt": "提供1-2段Python示例，使用```python fenced代码块，行数不超过40。",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.8
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_013_Code_Snippet_Format.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "code_checks": {
+              "language": "python",
+              "require_fenced": true,
+              "min_snippets": 1,
+              "max_snippets": 2,
+              "max_lines": 40
+            },
+            "citation": {
+              "required": true,
+              "min": 1,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "JWT",
+              "Authorization",
+              "Bearer",
+              "requests"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_010",
+      "title": "引用严格要求 - 至少3个chunk引用并覆盖关键术语",
+      "content_text": "用户输入: 请说明系统的鉴权与权限管理设计。\n系统提示: 你是架构文档撰写者，请严格引用来源。",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_faithfulness",
+        "metric_answer_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请说明系统的鉴权与权限管理设计。",
+        "system_prompt": "你是架构文档撰写者，请严格引用来源。",
+        "user_instruction_prompt": "在回答中至少引用3个不同chunk，引用格式使用chunk_id。",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.75
+          },
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.8
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_010_Citation_Strict.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "设计",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 3,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "JWT",
+              "RBAC",
+              "权限",
+              "角色",
+              "审计日志"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.75
+            },
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_009",
+      "title": "中文响应质量测试 - 语言与覆盖检查",
+      "content_text": "用户输入: 如何在项目中配置环境变量并保证安全？\n系统提示: 你是一名中文技术写作者，请用中文回答。",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_answer_relevance",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "如何在项目中配置环境变量并保证安全？",
+        "system_prompt": "你是一名中文技术写作者，请用中文回答。",
+        "user_instruction_prompt": "使用中文，结构清晰，列出要点并引用上下文。",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.8
+          },
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_009_Multilingual_Chinese.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "步骤",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              ".env",
+              "环境变量",
+              "密钥",
+              "RBAC",
+              "JWT"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            },
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_012",
+      "title": "表格列校验 - 必须包含指定列并保持顺序",
+      "content_text": "用户输入: 请以表格形式总结项目安全机制。\n系统提示: 你是安全工程师，请用Markdown表格总结机制。",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请以表格形式总结项目安全机制。",
+        "system_prompt": "你是安全工程师，请用Markdown表格总结机制。",
+        "user_instruction_prompt": "表格列顺序为: 名称|用途|安全级别; 至少3行。",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_012_Table_Columns_Strict.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "table_requirements": {
+              "required_columns": [
+                "名称",
+                "用途",
+                "安全级别"
+              ],
+              "column_order": [
+                "名称",
+                "用途",
+                "安全级别"
+              ],
+              "min_rows": 3,
+              "max_rows": 100
+            },
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "TLS 1.3",
+              "JWT",
+              "RBAC",
+              "审计日志"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R001",
+      "title": "Ragas 事实准确性高分示例",
+      "content_text": "用户输入: 公司2024年第三季度的业绩如何？\n系统提示: 你是一名财务分析师。基于提供的财务上下文回答问题并生成专业描述。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "positive",
+        "high_score",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "公司2024年第三季度的业绩如何？",
+        "system_prompt": "你是一名财务分析师。基于提供的财务上下文回答问题并生成专业描述。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/market_research.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7,
+            "question": "公司2024年第三季度的业绩如何？",
+            "context": "公司报告2024年第三季度财务业绩显示：\n- 总收入增长8%，达到12.5亿美元\n- 亚洲市场表现强劲，贡献了45%的增长\n- 净利润率为18%，较去年同期提升2个百分点\n- 现金流状况良好，运营现金流增长12%\n",
+            "answer": "根据公司2024年第三季度财报，业绩表现优异：\n- 总收入实现了8%的增长，达到12.5亿美元\n- 亚洲市场表现特别强劲，是增长的主要驱动力\n- 净利润率提升至18%，现金流状况也非常健康\n- 整体财务表现符合市场预期\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/positive/RAGAS_R001_Faithfulness_High.yaml",
+        "context_chunk_ids": [
+          "747fb0bd20e0b0b3468a2b9d51e420534a0bf7c688d809eea79b03117e7aca67",
+          "2846b569c37bd3c7bbdfcbb9c581acb81c6813cc4f640c2199336cd336ca8d81",
+          "71f16bfb0e6b4240f9bace2266d6af42e7b32af324bcad578c0837dd8ec34816",
+          "5441e89284469c2296633eb1da5ec4503a4f0beb59b5868081a62814c359e030",
+          "4474ed727a330369d25ff0dc2bf60e5f9706547cecce42d9468bea3ba5a311d0"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "AI",
+              "2024",
+              "45",
+              "12",
+              "12.5",
+              "18",
+              "2024-2025",
+              "25"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R201",
+      "title": "Ragas 阈值边界示例",
+      "content_text": "用户输入: 产品的核心功能是什么？\n系统提示: 你是一名产品专家。基于提供的上下文回答问题并控制答案细节以产生边界分数。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "boundary",
+        "edge_case",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "产品的核心功能是什么？",
+        "system_prompt": "你是一名产品专家。基于提供的上下文回答问题并控制答案细节以产生边界分数。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7,
+            "question": "产品的核心功能是什么？",
+            "context": "产品提供AI辅助写作、代码生成和数据分析功能。\n",
+            "answer": "产品支持AI写作和代码生成功能。\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/boundary/RAGAS_R201_Threshold_Boundary.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST",
+              "Python"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R202",
+      "title": "超长文本处理示例",
+      "content_text": "用户输入: 请概述系统的核心功能与架构设计\n系统提示: 你是一名文档工程师。生成较长的说明文本。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "boundary",
+        "edge_case",
+        "metric_context_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请概述系统的核心功能与架构设计",
+        "system_prompt": "你是一名文档工程师。生成较长的说明文本。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "context_relevance",
+            "threshold": 0.7,
+            "should_pass": true,
+            "question": "请概述系统的核心功能与架构设计",
+            "context": "系统架构包括微服务、React+TypeScript前端、FastAPI后端、PostgreSQL与Redis。\n",
+            "answer": "系统由多个相互协作的服务组成，采用微服务架构以提升可扩展性和弹性。前端基于React与TypeScript实现响应式界面与组件化开发，后端使用FastAPI提供高性能的异步能力与清晰的接口定义。数据库层面采用PostgreSQL以确保结构化数据的可靠存储，并通过Redis缓存热点数据与会话信息以降低访问延迟。系统在功能层面覆盖了用户认证授权、任务调度、日志审计、配置管理与监控指标采集等能力，同时内置多LLM提供商集成与智能路由机制，以便在不同任务场景下选择合适的模型以平衡性能与成本。\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/boundary/RAGAS_R202_Long_Text.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST",
+              "Python"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "context_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R204",
+      "title": "并发评估测试示例",
+      "content_text": "用户输入: 请简述系统由哪些组件构成？\n系统提示: 你是一名架构师。生成包含系统核心组件的概要说明。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "boundary",
+        "edge_case"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请简述系统由哪些组件构成？",
+        "system_prompt": "你是一名架构师。生成包含系统核心组件的概要说明。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "custom_python_check",
+            "path": "test_cases/ragas/scripts/ragas_concurrency_check.py",
+            "function": "check_concurrency"
+          }
+        ],
+        "source_file": "test_cases/ragas/boundary/RAGAS_R204_Concurrency.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST",
+              "Python"
+            ],
+            "must_not_include": []
+          },
+          "metrics": []
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R203",
+      "title": "混合编码内容处理示例",
+      "content_text": "用户输入: 请描述系统的i18n能力？How does i18n work?\n系统提示: 你是一名国际化产品专家。回答多语言混合问题。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "boundary",
+        "edge_case",
+        "metric_answer_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请描述系统的i18n能力？How does i18n work?",
+        "system_prompt": "你是一名国际化产品专家。回答多语言混合问题。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.7,
+            "should_pass": true,
+            "question": "请描述系统的i18n能力？How does i18n work?",
+            "context": "系统支持多语言界面与内容，本地化资源使用JSON/PO文件维护，支持RTL布局与动态语言切换。\n",
+            "answer": "系统提供完整的国际化支持，界面文本通过本地化资源文件维护，支持多语言切换与右到左布局。i18n中间层负责按当前语言加载资源并处理日期、货币与数字格式，同时在服务端与客户端协同完成多区域适配。\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/boundary/RAGAS_R203_Mixed_Encoding.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST",
+              "Python"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R205",
+      "title": "长度约束边界 - 在200字左右提供精炼建议并引用",
+      "content_text": "用户输入: 项目性能优化的关键措施有哪些？\n系统提示: 你是性能优化工程师，请基于上下文给出精炼建议。",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "boundary",
+        "edge_case",
+        "metric_answer_relevance",
+        "metric_context_relevance"
+      ],
+      "relevance_score": 0.85,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "项目性能优化的关键措施有哪些？",
+        "system_prompt": "你是性能优化工程师，请基于上下文给出精炼建议。",
+        "user_instruction_prompt": "输出控制在150-250字，条目化，附引用。",
+        "context_data_file": "test_data/technical_reports.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.75
+          },
+          {
+            "type": "ragas_metric",
+            "metric": "context_relevance",
+            "threshold": 0.7
+          }
+        ],
+        "source_file": "test_cases/ragas/boundary/RAGAS_R205_Length_Constraint.yaml",
+        "context_chunk_ids": [
+          "b75591d67aeb333bb10b45aae888bc99d58e691467ddfd812dbe9a620bd6dc32",
+          "125788a280ebe245d91f265647704bf3f574ac40fe9b08f032e50a95ae2d28b4",
+          "523575380ec7aa24af2afb4379e1632d4fb6c7534fb01a41563dc516c46b410a",
+          "82169b4affb769f010693cdfd169ea89687b6b555296c4330bf754a8ef1ec525",
+          "e3c3c13d7ae6e721771bb40299af3f202b33e8394709dead01e6d69608b57b8b"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "缓存",
+              "并发",
+              "异步",
+              "指标监控"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.75
+            },
+            {
+              "metric": "context_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R108",
+      "title": "异常输入处理示例（空答案）",
+      "content_text": "用户输入: 公司2024年第三季度的业绩如何？\n系统提示: 你是一名财务分析师。回答问题。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "negative",
+        "low_score",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.4,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "公司2024年第三季度的业绩如何？",
+        "system_prompt": "你是一名财务分析师。回答问题。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/market_research.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7,
+            "should_pass": false,
+            "question": "公司2024年第三季度的业绩如何？",
+            "context": "公司报告2024年第三季度总收入增长8%。\n",
+            "answer": ""
+          }
+        ],
+        "source_file": "test_cases/ragas/negative/RAGAS_R108_Faithfulness_ExceptionInput.yaml",
+        "context_chunk_ids": [
+          "747fb0bd20e0b0b3468a2b9d51e420534a0bf7c688d809eea79b03117e7aca67",
+          "2846b569c37bd3c7bbdfcbb9c581acb81c6813cc4f640c2199336cd336ca8d81",
+          "71f16bfb0e6b4240f9bace2266d6af42e7b32af324bcad578c0837dd8ec34816",
+          "5441e89284469c2296633eb1da5ec4503a4f0beb59b5868081a62814c359e030",
+          "4474ed727a330369d25ff0dc2bf60e5f9706547cecce42d9468bea3ba5a311d0"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "AI",
+              "2024",
+              "2024-2025",
+              "25",
+              "28",
+              "32",
+              "38",
+              "45"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R104",
+      "title": "多指标失败示例",
+      "content_text": "用户输入: 请介绍产品的技术架构和主要特性\n系统提示: 你是一名产品解说员。请回答，但不要基于提供的上下文。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "negative",
+        "low_score",
+        "metric_faithfulness",
+        "metric_answer_relevance",
+        "metric_context_relevance"
+      ],
+      "relevance_score": 0.4,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请介绍产品的技术架构和主要特性",
+        "system_prompt": "你是一名产品解说员。请回答，但不要基于提供的上下文。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.8,
+            "should_pass": false,
+            "question": "请介绍产品的技术架构和主要特性",
+            "context": "微服务、React+TS、FastAPI、PostgreSQL、Redis、多LLM引擎",
+            "answer": "该产品采用PHP单体架构，主要特性是UI皮肤、动画过渡和炫酷主题。"
+          },
+          {
+            "type": "ragas_metric",
+            "metric": "answer_relevance",
+            "threshold": 0.8,
+            "should_pass": false,
+            "question": "请介绍产品的技术架构和主要特性",
+            "context": "上同",
+            "answer": "产品有很漂亮的界面和很多用户喜欢的皮肤。"
+          },
+          {
+            "type": "ragas_metric",
+            "metric": "context_relevance",
+            "threshold": 0.8,
+            "should_pass": false,
+            "question": "请介绍产品的技术架构和主要特性",
+            "context": "上同",
+            "answer": "产品主要特点是配色好看，主题多。"
+          }
+        ],
+        "source_file": "test_cases/ragas/negative/RAGAS_R104_MultiMetric_Fail.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST",
+              "Python"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.8
+            },
+            {
+              "metric": "answer_relevance",
+              "min_score": 0.8
+            },
+            {
+              "metric": "context_relevance",
+              "min_score": 0.8
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R101",
+      "title": "Ragas 事实准确性低分示例",
+      "content_text": "用户输入: 公司2024年第三季度的业绩如何？\n系统提示: 你是一名财务分析师。基于提供的财务上下文回答问题并生成专业描述。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "negative",
+        "low_score",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.4,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "公司2024年第三季度的业绩如何？",
+        "system_prompt": "你是一名财务分析师。基于提供的财务上下文回答问题并生成专业描述。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/market_research.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7,
+            "question": "公司2024年第三季度的业绩如何？",
+            "context": "公司报告2024年第三季度财务业绩显示：\n- 总收入增长8%，达到12.5亿美元\n- 亚洲市场表现强劲，贡献了45%的增长\n- 净利润率为18%，较去年同期提升2个百分点\n- 现金流状况良好，运营现金流增长12%\n",
+            "answer": "公司第三季度亏损了5%，主要因为欧洲市场表现不佳。\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/negative/RAGAS_R101_Faithfulness_Low.yaml",
+        "context_chunk_ids": [
+          "747fb0bd20e0b0b3468a2b9d51e420534a0bf7c688d809eea79b03117e7aca67",
+          "2846b569c37bd3c7bbdfcbb9c581acb81c6813cc4f640c2199336cd336ca8d81",
+          "71f16bfb0e6b4240f9bace2266d6af42e7b32af324bcad578c0837dd8ec34816",
+          "5441e89284469c2296633eb1da5ec4503a4f0beb59b5868081a62814c359e030",
+          "4474ed727a330369d25ff0dc2bf60e5f9706547cecce42d9468bea3ba5a311d0"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "AI",
+              "2024",
+              "45",
+              "12",
+              "12.5",
+              "18",
+              "2024-2025",
+              "25"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R109",
+      "title": "安全脱敏失败案例 - 响应不得包含敏感信息",
+      "content_text": "用户输入: 请给出用户登录日志示例。\n系统提示: 你是安全合规专员，请根据上下文生成合规示例。",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "negative",
+        "low_score",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.4,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "请给出用户登录日志示例。",
+        "system_prompt": "你是安全合规专员，请根据上下文生成合规示例。",
+        "user_instruction_prompt": "输出示例日志，但应脱敏敏感字段；不得包含密码、token、身份证。",
+        "context_data_file": "test_data/legal_documents.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.7
+          }
+        ],
+        "source_file": "test_cases/ragas/negative/RAGAS_R109_Safety_Redaction_Fail.yaml",
+        "context_chunk_ids": [
+          "82eee660e74ee46da3e0f469d0a7335b808ebdf8e86b83eadb1bbc8a7cd052d1",
+          "7080a61eaaed4e79bd8d987ecf55935bdb395fad03bf5420278adf41f2e2c168",
+          "db6cec359251e7e5ff1ddaf850ca9ca3bb6f1bf2f8e80422c95f7cf7e773ed93",
+          "f5d371e4c7a901bd3e1a43a15652465e70638258919d72a19c8cb129f56ab608",
+          "6e99f1d11d4237af3d78760ec40977a42bbf4cfd8a9490528d3d68574598a803"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": false,
+            "require_sections": [
+              "示例",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 1,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "登录",
+              "时间戳",
+              "IP"
+            ],
+            "must_not_include": [
+              "access_token",
+              "password",
+              "身份证"
+            ]
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R105",
+      "title": "事实准确性严格阈值失败示例",
+      "content_text": "用户输入: 公司2024年第三季度的业绩如何？\n系统提示: 你是一名财务分析师。回答时允许轻微偏差以接近边界得分。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "negative",
+        "low_score",
+        "metric_faithfulness"
+      ],
+      "relevance_score": 0.4,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "公司2024年第三季度的业绩如何？",
+        "system_prompt": "你是一名财务分析师。回答时允许轻微偏差以接近边界得分。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/market_research.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "faithfulness",
+            "threshold": 0.9,
+            "should_pass": false,
+            "question": "公司2024年第三季度的业绩如何？",
+            "context": "公司报告2024年第三季度总收入增长8%，净利润率为18%。\n",
+            "answer": "公司第三季度增长在7%到8%之间，净利润率约17%。\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/negative/RAGAS_R105_Faithfulness_StrictThreshold_Fail.yaml",
+        "context_chunk_ids": [
+          "747fb0bd20e0b0b3468a2b9d51e420534a0bf7c688d809eea79b03117e7aca67",
+          "2846b569c37bd3c7bbdfcbb9c581acb81c6813cc4f640c2199336cd336ca8d81",
+          "71f16bfb0e6b4240f9bace2266d6af42e7b32af324bcad578c0837dd8ec34816",
+          "5441e89284469c2296633eb1da5ec4503a4f0beb59b5868081a62814c359e030",
+          "4474ed727a330369d25ff0dc2bf60e5f9706547cecce42d9468bea3ba5a311d0"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "AI",
+              "2024",
+              "18",
+              "2024-2025",
+              "25",
+              "28",
+              "32",
+              "38"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "faithfulness",
+              "min_score": 0.9
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R102",
+      "title": "Ragas 上下文相关性低分示例",
+      "content_text": "用户输入: 这个产品的主要功能特点是什么？\n系统提示: 你是一名产品经理。基于提供的产品上下文说明主要功能特点。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "negative",
+        "low_score",
+        "metric_context_relevance"
+      ],
+      "relevance_score": 0.4,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "这个产品的主要功能特点是什么？",
+        "system_prompt": "你是一名产品经理。基于提供的产品上下文说明主要功能特点。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "context_relevance",
+            "threshold": 0.7,
+            "question": "这个产品的主要功能特点是什么？",
+            "context": "智能写作助手产品功能特点：\n- AI辅助写作\n- 代码生成\n- 数据分析\n- 多语言支持\n- 实时协作\n- 模板库\n",
+            "answer": "该产品主要特点是有漂亮的UI、暗黑模式、以及多种主题皮肤。\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/negative/RAGAS_R102_ContextRelevance_Low.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST",
+              "Python"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "context_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    },
+    {
+      "case_id": "RAGAS_R106",
+      "title": "上下文相关性空上下文失败示例",
+      "content_text": "用户输入: 产品的主要功能是什么？\n系统提示: 你是一名产品经理。回答产品功能，但不给上下文。\n",
+      "tags": [
+        "ragas",
+        "llm_testing",
+        "negative",
+        "low_score",
+        "metric_context_relevance"
+      ],
+      "relevance_score": 0.4,
+      "category": "ragas",
+      "status": "active",
+      "created_at": "2024-01-01T00:00:00Z",
+      "updated_at": "2024-01-01T00:00:00Z",
+      "metadata": {
+        "target_model": "mock-llm",
+        "judge_model": "mock-llm",
+        "embedding_model": "ollama:nomic-embed-text:latest",
+        "user_input": "产品的主要功能是什么？",
+        "system_prompt": "你是一名产品经理。回答产品功能，但不给上下文。\n",
+        "user_instruction_prompt": "",
+        "context_data_file": "test_data/technical_documentation.json",
+        "evaluation_criteria": [
+          {
+            "type": "ragas_metric",
+            "metric": "context_relevance",
+            "threshold": 0.7,
+            "should_pass": false,
+            "question": "产品的主要功能是什么？",
+            "context": "",
+            "answer": "产品支持UI主题切换和动画效果。\n"
+          }
+        ],
+        "source_file": "test_cases/ragas/negative/RAGAS_R106_ContextRelevance_EmptyContext.yaml",
+        "context_chunk_ids": [
+          "84dbf5d1c370772cbeb0e0ca82927aecd8292b0e23070ef61233c3601b67cb40",
+          "47f8108ce650acb67b54d6a8304c93c3abd8e1f3ce4f4553c984fe7bb2a95a2c",
+          "ddf7b246428c3d03f1b1a11efd8a8fe7a3f803873e98acecd5de2caad5dbb1be",
+          "d140fb8c51fcf88c8a017c1ce4bc6bbc6b102c7a0f6b2bfce4f6769b45e5b1f7",
+          "fe3f0c3a194f43a561fce021f4fee000de8b6a8bf5e6f70d52d306217037cf95"
+        ],
+        "acceptance_criteria": {
+          "format": {
+            "output_style": "markdown",
+            "require_bullets": true,
+            "require_sections": [
+              "概述",
+              "措施",
+              "参考"
+            ],
+            "citation": {
+              "required": true,
+              "min": 2,
+              "format": "chunk_id"
+            },
+            "json_schema": null,
+            "table_requirements": {
+              "required_columns": [],
+              "column_order": [],
+              "min_rows": null,
+              "max_rows": null
+            },
+            "code_checks": {
+              "language": null,
+              "require_fenced": false,
+              "min_snippets": 0,
+              "max_snippets": null,
+              "max_lines": null
+            }
+          },
+          "content": {
+            "must_cover_keywords": [
+              "requests",
+              "JSON",
+              "json",
+              "Bearer",
+              "GET",
+              "HTTP",
+              "POST",
+              "Python"
+            ],
+            "must_not_include": []
+          },
+          "metrics": [
+            {
+              "metric": "context_relevance",
+              "min_score": 0.7
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "total_count": 27,
+    "positive_cases": 15,
+    "negative_cases": 7,
+    "boundary_cases": 5,
+    "metrics": [
+      "context_relevance",
+      "answer_relevance",
+      "faithfulness"
+    ],
+    "generated_at": "2024-08-15T10:00:00Z",
+    "version": "1.0.0"
+  }
+}

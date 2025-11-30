@@ -1,0 +1,31 @@
+test_id: RAGAS_012
+description: 表格列校验 - 必须包含指定列并保持顺序
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是安全工程师，请用Markdown表格总结机制。'
+user_instruction_prompt: '表格列顺序为: 名称|用途|安全级别; 至少3行。'
+user_input: 请以表格形式总结项目安全机制。
+context_data_file: test_data/technical_documentation.json
+evaluation_criteria:
+- type: ragas_metric
+  metric: faithfulness
+  threshold: 0.7
+acceptance_criteria:
+  format:
+    output_style: markdown
+    table_requirements:
+      required_columns: ['名称','用途','安全级别']
+      column_order: ['名称','用途','安全级别']
+      min_rows: 3
+      max_rows: 100
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords: ['TLS 1.3','JWT','RBAC','审计日志']
+    must_not_include: []
+  metrics:
+  - metric: faithfulness
+    min_score: 0.7

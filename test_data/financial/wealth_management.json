@@ -1,0 +1,48 @@
+[
+  {
+    "id": "wealth_products_overview_001",
+    "content": "财富管理产品概览：固定收益类产品年化收益率3.5%-5%，包括银行理财、信托计划等；权益类产品预期收益率6%-15%，包括股票基金、混合基金等；另类投资产品包括私募股权、房地产基金等，预期收益率8%-20%。",
+    "metadata": {
+      "document_type": "product_overview",
+      "product_category": "wealth_management",
+      "risk_level": "medium",
+      "min_investment": 100000,
+      "currency": "CNY",
+      "investment_horizon": "1-5年"
+    }
+  },
+  {
+    "id": "retirement_planning_002",
+    "content": "退休规划服务：提供养老金账户管理、年金保险、目标日期基金等退休规划产品。建议根据年龄、收入、风险承受能力定制退休储蓄计划，通常建议储蓄率为收入的10%-15%。",
+    "metadata": {
+      "document_type": "service_description",
+      "product_category": "retirement_planning",
+      "risk_level": "low_to_medium",
+      "min_investment": 50000,
+      "currency": "CNY",
+      "time_horizon": "10-30年"
+    }
+  },
+  {
+    "id": "tax_optimization_003",
+    "content": "税务优化策略：利用税收递延账户、慈善捐赠、资本利得税规划等策略优化税务负担。高净值客户可考虑设立家族信托、保险金信托等工具进行财富传承和税务规划。",
+    "metadata": {
+      "document_type": "strategy_guide",
+      "product_category": "tax_planning",
+      "target_audience": "high_net_worth",
+      "complexity": "high",
+      "regulatory_compliance": true
+    }
+  },
+  {
+    "id": "estate_planning_004",
+    "content": "遗产规划服务：提供遗嘱设立、信托设立、保险规划等遗产规划服务。帮助客户实现财富有序传承，减少遗产税负担，确保资产按照客户意愿分配。",
+    "metadata": {
+      "document_type": "service_description",
+      "product_category": "estate_planning",
+      "target_audience": "high_net_worth",
+      "complexity": "high",
+      "legal_requirements": true
+    }
+  }
+]

@@ -1,0 +1,139 @@
+{
+  "chunks": [
+    {
+      "id": "finance_001",
+      "content": "2024年第三季度个人定期存款利率政策：3个月期年化利率1.8%，6个月期2.1%，1年期2.5%，2年期2.8%，3年期3.0%。大额存单（20万元以上）额外上浮0.2%。此利率适用于新开户客户，存量客户续存按原利率执行。利率调整周期为季度，下次调整时间为2024年10月1日。",
+      "metadata": {
+        "title": "2024-Q3个人定期存款利率表",
+        "taggings": ["banking", "deposit", "interest_rate", "current", "retail"],
+        "validate_from_date": "2024-07-01",
+        "validate_to_date": "2024-09-30",
+        "department": "个人金融部",
+        "version": "2.1",
+        "audience": "retail_customers",
+        "priority": "high"
+      },
+      "embedding_text": "个人定期存款利率 2024年第三季度 3个月1.8% 6个月2.1% 1年2.5% 2年2.8% 3年3.0% 大额存单上浮0.2%",
+      "score": 0.79
+    },
+    {
+      "id": "finance_002", 
+      "content": "2023年第四季度企业贷款优惠政策：中小企业信用贷款额度最高500万元，利率LPR+0.8%；制造业专项贷款额度最高2000万元，利率LPR+0.5%。申请条件：注册时间满2年，年营业额100万元以上，无不良信用记录。优惠政策有效期至2023年12月31日。",
+      "metadata": {
+        "title": "2023-Q4中小企业贷款优惠政策",
+        "taggings": ["banking", "loan", "sme", "deprecated", "corporate"],
+        "validate_from_date": "2023-10-01",
+        "validate_to_date": "2023-12-31",
+        "department": "企业金融部", 
+        "version": "1.3",
+        "audience": "business_customers",
+        "priority": "medium"
+      },
+      "embedding_text": "企业贷款优惠政策 中小企业信用贷款 500万 LPR+0.8% 制造业专项贷款 2000万 LPR+0.5% 2023年第四季度",
+      "score": 0.58
+    },
+    {
+      "id": "healthcare_001",
+      "content": "新冠病毒感染诊疗指南（2024版）：轻症患者建议居家休息，多饮水，服用解热镇痛药。如出现持续高热（＞39℃）、呼吸困难、血氧饱和度＜94%等情况应及时就医。抗病毒药物应在症状出现5天内使用效果最佳。本指南基于2024年最新临床研究数据更新。",
+      "metadata": {
+        "title": "新冠病毒感染诊疗指南2024版",
+        "taggings": ["healthcare", "covid19", "treatment", "current", "medical"],
+        "validate_from_date": "2024-01-01",
+        "validate_to_date": "2024-12-31",
+        "authority": "国家卫健委",
+        "version": "2024.1",
+        "audience": "medical_professionals",
+        "priority": "critical"
+      },
+      "embedding_text": "新冠病毒感染诊疗指南 2024版 轻症居家休息 高热呼吸困难就医 抗病毒药物5天内使用",
+      "score": 0.89
+    },
+    {
+      "id": "ecommerce_001",
+      "content": "双十一大促活动规则：活动时间2024年11月1日-11月11日。全场商品5折起，叠加平台券满300减50。数码3C品类额外享受12期免息分期。保价政策：活动期间购买的商品30天内价格保护，如发现价格下降可申请差价退还。",
+      "metadata": {
+        "title": "2024双十一大促活动规则",
+        "taggings": ["ecommerce", "promotion", "shopping_festival", "upcoming", "consumer"],
+        "validate_from_date": "2024-11-01",
+        "validate_to_date": "2024-11-11",
+        "category": "promotion_rules",
+        "version": "3.0",
+        "audience": "all_customers", 
+        "priority": "high"
+      },
+      "embedding_text": "双十一大促 2024年11月1-11日 5折起 满300减50 数码3C12期免息 30天价格保护",
+      "score": 0.71
+    },
+    {
+      "id": "tech_001",
+      "content": "API服务版本v2.1.0更新说明：新增批量操作接口，优化错误处理机制，提高并发性能。兼容性：向下兼容v2.0.x版本，v1.x版本将于2024年6月30日停止支持。建议所有用户尽快升级到v2.1.0版本以获得最佳性能和安全性。",
+      "metadata": {
+        "title": "API服务v2.1.0版本更新说明",
+        "taggings": ["technology", "api", "release", "current", "developer"],
+        "validate_from_date": "2024-03-01",
+        "validate_to_date": "2025-02-28",
+        "product": "api_service",
+        "version": "2.1.0",
+        "audience": "developers",
+        "priority": "medium"
+      },
+      "embedding_text": "API服务v2.1.0 新增批量操作接口 优化错误处理 提高并发性能 兼容v2.0.x v1.x停止支持",
+      "score": 0.69
+    },
+    {
+      "id": "legal_001",
+      "content": "个人信息保护法实施条例：企业处理个人信息应当取得个人同意，明确告知处理目的、方式和个人信息种类。重要数据出境应当进行安全评估。违法处理个人信息最高可处5000万元以下或者上一年度营业额5%以下罚款。本条例自2023年1月1日起施行。",
+      "metadata": {
+        "title": "个人信息保护法实施条例",
+        "taggings": ["legal", "data_protection", "compliance", "current", "enterprise"],
+        "validate_from_date": "2023-01-01",
+        "validate_to_date": "2099-12-31",
+        "jurisdiction": "中国",
+        "version": "1.0",
+        "audience": "enterprises",
+        "priority": "high"
+      },
+      "embedding_text": "个人信息保护法 取得个人同意 告知处理目的 数据出境安全评估 最高罚款5000万或营业额5% 2023年施行",
+      "score": 0.86
+    },
+    {
+      "id": "medical_002",
+      "content": "高血压药物治疗指南更新：推荐ACEI类药物作为一线治疗选择，目标血压控制在<140/90mmHg。合并糖尿病或慢性肾病患者目标血压<130/80mmHg。药物治疗应个体化，考虑患者年龄、并发症和药物耐受性。本指南基于2023年临床证据更新。",
+      "metadata": {
+        "title": "高血压药物治疗指南2023版",
+        "taggings": ["healthcare", "hypertension", "treatment", "current", "medical"],
+        "validate_from_date": "2023-07-01",
+        "validate_to_date": "2025-06-30",
+        "authority": "中华医学会",
+        "version": "2023.2",
+        "audience": "medical_professionals",
+        "priority": "high"
+      },
+      "embedding_text": "高血压药物治疗 ACEI一线治疗 目标血压<140/90 糖尿病肾病<130/80 个体化治疗 2023年指南",
+      "score": 0.79
+    },
+    {
+      "id": "finance_003",
+      "content": "信用卡逾期处理政策：逾期1-30天收取滞纳金（最低还款额未还部分的5%），逾期31-60天额外收取违约金，逾期61天以上可能影响个人征信记录。建议持卡人设置自动还款避免逾期。2024年最新政策要求银行在逾期前至少提醒3次。",
+      "metadata": {
+        "title": "信用卡逾期处理政策2024",
+        "taggings": ["banking", "credit_card", "overdue", "current", "retail"],
+        "validate_from_date": "2024-01-01",
+        "validate_to_date": "2024-12-31",
+        "department": "信用卡中心",
+        "version": "4.0",
+        "audience": "cardholders",
+        "priority": "medium"
+      },
+      "embedding_text": "信用卡逾期处理 滞纳金5% 违约金 影响征信 自动还款 2024年政策 逾期前提醒3次",
+      "score": 0.68
+    }
+  ],
+  "metadata": {
+    "description": "富含元数据的典型测试chunks，涵盖金融、医疗、电商、技术、法律等多个领域",
+    "version": "1.0",
+    "created_date": "2024-01-15",
+    "total_chunks": 8,
+    "categories": ["banking", "healthcare", "ecommerce", "technology", "legal"]
+  }
+}

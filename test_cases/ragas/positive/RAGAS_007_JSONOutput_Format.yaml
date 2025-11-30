@@ -1,0 +1,40 @@
+test_id: RAGAS_007
+description: JSON 输出格式测试 - 要求结构化响应与引用
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是技术支持工程师，请根据上下文以JSON结构回答。'
+user_instruction_prompt: '仅输出一个JSON对象，包含字段: overview, items[], references[]，不要多余文本。'
+user_input: 请列出项目中的主要API端点及认证方式。
+context_data_file: test_data/technical_documentation.json
+evaluation_criteria:
+- type: ragas_metric
+  metric: answer_relevance
+  threshold: 0.8
+  question: 项目有哪些主要API端点？认证如何配置？
+  context: 参考API文档与认证章节，包含Bearer Token、JWT、端点路径和示例。
+  answer: '{"overview":"项目API与认证概述","items":[{"name":"auth","path":"/api/auth","method":"POST","auth":"JWT"}],"references":["chunk_id:..."]}'
+- type: ragas_metric
+  metric: context_relevance
+  threshold: 0.7
+acceptance_criteria:
+  format:
+    output_style: json
+    require_bullets: false
+    require_sections: []
+    citation:
+      required: true
+      min: 1
+      format: chunk_id
+  content:
+    must_cover_keywords:
+    - API
+    - JSON
+    - Bearer
+    - endpoint
+    must_not_include: []
+  metrics:
+  - metric: answer_relevance
+    min_score: 0.8
+  - metric: context_relevance
+    min_score: 0.7

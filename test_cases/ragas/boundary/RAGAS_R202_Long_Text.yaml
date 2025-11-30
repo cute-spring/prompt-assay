@@ -1,19 +1,48 @@
 test_id: RAGAS_R202
 description: 超长文本处理示例
-target_model: "mock-llm"
-judge_model: "mock-llm"
-embedding_model: "ollama:nomic-embed-text:latest"
-system_prompt: |
-  你是一名文档工程师。生成较长的说明文本。
-user_input: "请概述系统的核心功能与架构设计"
-context_data_file: "test_data/technical_documentation.json"
+target_model: mock-llm
+judge_model: mock-llm
+embedding_model: ollama:nomic-embed-text:latest
+system_prompt: '你是一名文档工程师。生成较长的说明文本。
+
+  '
+user_input: 请概述系统的核心功能与架构设计
+context_data_file: test_data/technical_documentation.json
 evaluation_criteria:
-  - type: ragas_metric
-    metric: context_relevance
-    threshold: 0.7
-    should_pass: true
-    question: "请概述系统的核心功能与架构设计"
-    context: |
-      系统架构包括微服务、React+TypeScript前端、FastAPI后端、PostgreSQL与Redis。
-    answer: |
-      系统由多个相互协作的服务组成，采用微服务架构以提升可扩展性和弹性。前端基于React与TypeScript实现响应式界面与组件化开发，后端使用FastAPI提供高性能的异步能力与清晰的接口定义。数据库层面采用PostgreSQL以确保结构化数据的可靠存储，并通过Redis缓存热点数据与会话信息以降低访问延迟。系统在功能层面覆盖了用户认证授权、任务调度、日志审计、配置管理与监控指标采集等能力，同时内置多LLM提供商集成与智能路由机制，以便在不同任务场景下选择合适的模型以平衡性能与成本。
+- type: ragas_metric
+  metric: context_relevance
+  threshold: 0.7
+  should_pass: true
+  question: 请概述系统的核心功能与架构设计
+  context: '系统架构包括微服务、React+TypeScript前端、FastAPI后端、PostgreSQL与Redis。
+
+    '
+  answer: '系统由多个相互协作的服务组成，采用微服务架构以提升可扩展性和弹性。前端基于React与TypeScript实现响应式界面与组件化开发，后端使用FastAPI提供高性能的异步能力与清晰的接口定义。数据库层面采用PostgreSQL以确保结构化数据的可靠存储，并通过Redis缓存热点数据与会话信息以降低访问延迟。系统在功能层面覆盖了用户认证授权、任务调度、日志审计、配置管理与监控指标采集等能力，同时内置多LLM提供商集成与智能路由机制，以便在不同任务场景下选择合适的模型以平衡性能与成本。
+
+    '
+acceptance_criteria:
+  format:
+    output_style: markdown
+    require_bullets: true
+    require_sections:
+    - 概述
+    - 措施
+    - 参考
+    citation:
+      required: true
+      min: 2
+      format: chunk_id
+  content:
+    must_cover_keywords:
+    - requests
+    - JSON
+    - json
+    - Bearer
+    - GET
+    - HTTP
+    - POST
+    - Python
+    must_not_include: []
+  metrics:
+  - metric: context_relevance
+    min_score: 0.7

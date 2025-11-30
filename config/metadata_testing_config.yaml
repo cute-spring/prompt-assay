@@ -1,0 +1,107 @@
+# 元数据测试配置
+# 配置元数据验证测试的各种参数
+
+metadata_testing:
+  # 默认测试参数
+  default_filters:
+    similarity_threshold: 0.7
+    top_k: 5
+    current_date: "2024-08-15"  # 测试基准日期
+  
+  # 必需元数据字段
+  required_metadata_fields:
+    - title
+    - taggings
+    - validate_from_date
+    - validate_to_date
+  
+  # 标签分类体系
+  tag_categories:
+    category: ["banking", "healthcare", "ecommerce", "technology", "legal"]
+    status: ["current", "deprecated", "upcoming", "draft"]
+    audience: ["retail", "corporate", "medical", "developer", "enterprise"]
+    priority: ["critical", "high", "medium", "low"]
+  
+  # 测试场景配置
+  test_scenarios:
+    financial:
+      required_tags: ["banking", "current"]
+      excluded_tags: ["deprecated"]
+      date_conditions:
+        validate_from_date: "<= current_date"
+        validate_to_date: ">= current_date"
+    
+    medical:
+      required_tags: ["healthcare", "current"]
+      date_conditions:
+        validate_to_date: ">= current_date"
+    
+    technical:
+      required_tags: ["technology", "current"]
+      excluded_tags: ["deprecated"]
+  
+  # 验证阈值
+  validation_thresholds:
+    metadata_completeness: 0.8    # 元数据完整度阈值
+    filtering_accuracy: 0.9       # 过滤准确率阈值
+    content_relevance: 0.7        # 内容相关性阈值
+  
+  # 测试数据配置
+  test_data:
+    chunks_file: "test_data/metadata_enriched_chunks.json"
+    expected_chunk_count: 8
+    
+  # 测试用例目录
+  test_cases_dir: "test_cases/metadata"
+  
+  # 日志配置
+  logging:
+    level: "INFO"
+    format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+    file: "logs/metadata_testing.log"
+
+# 集成测试配置
+integration_testing:
+  # 向量数据库配置
+  vector_db:
+    type: "chroma"  # 或 "pinecone", "weaviate"
+    collection_name: "metadata_test_chunks"
+    embedding_model: "ollama:nomic-embed-text:latest"
+  
+  # LLM配置
+  llm:
+    model: "gpt-4"
+    temperature: 0.1
+    max_tokens: 1000
+  
+  # 检索配置
+  retrieval:
+    default_top_k: 15
+    similarity_threshold: 0.65
+    enable_metadata_filtering: true
+    enable_reranking: true
+  
+  # 性能配置
+  performance:
+    timeout_seconds: 30
+    max_retries: 3
+    batch_size: 10
+
+# 测试报告配置
+reporting:
+  output_dir: "test_reports/metadata"
+  formats: ["html", "json"]
+  include:
+    - metadata_completeness
+    - filtering_accuracy  
+    - response_quality
+    - performance_metrics
+  
+  # 可视化配置
+  visualization:
+    enable_charts: true
+    chart_types: ["bar", "pie", "timeline"]
+    metrics_to_visualize:
+      - metadata_field_completeness
+      - tag_distribution
+      - date_validity_ratio

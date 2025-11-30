@@ -3,3 +3,7 @@ pyyaml
 requests
 google-generativeai
 openai
+fastapi
+uvicorn
+tenacity
+httpx
